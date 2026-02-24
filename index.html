@@ -1,0 +1,1380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GED Mathematical Reasoning Practice Test | Plainfield Public Library</title>
+
+    <!-- KaTeX for math rendering -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+        onload="document.querySelectorAll('.katex-pending').forEach(el => renderMath(el))"></script>
+
+    <style>
+        :root {
+            --bg-primary: #1a1a2e;
+            --bg-secondary: #16213e;
+            --bg-tertiary: #0f3460;
+            --accent-blue: #4493f8;
+            --accent-blue-hover: #58a6ff;
+            --accent-gold: #e2b714;
+            --text-primary: #e6edf3;
+            --text-secondary: #8b949e;
+            --text-muted: #6e7681;
+            --border-color: #30363d;
+            --success: #3fb950;
+            --error: #f85149;
+            --warning: #d29922;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+            color: var(--text-primary);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+        .container { max-width: 960px; margin: 0 auto; padding: 20px; }
+
+        /* Header */
+        .header { text-align: center; padding: 28px 20px; border-bottom: 1px solid var(--border-color); margin-bottom: 28px; }
+        .header h1 { font-size: 2rem; color: var(--accent-blue); margin-bottom: 6px; }
+        .header .subtitle { color: var(--text-secondary); font-size: 1.05rem; }
+        .header .library-name { color: var(--accent-gold); font-weight: 600; margin-top: 4px; }
+
+        /* Screens */
+        .screen { display: none; }
+        .screen.active { display: block; }
+
+        /* Welcome */
+        .welcome-card { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 12px; padding: 40px; max-width: 520px; margin: 0 auto; }
+        .welcome-card h2 { color: var(--accent-blue); margin-bottom: 20px; text-align: center; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; color: var(--text-secondary); font-weight: 500; }
+        .form-group input { width: 100%; padding: 12px 16px; background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: 8px; color: var(--text-primary); font-size: 1rem; transition: border-color 0.2s; }
+        .form-group input:focus { outline: none; border-color: var(--accent-blue); }
+        .form-group input::placeholder { color: var(--text-muted); }
+        .info-box { background: var(--bg-tertiary); border-left: 4px solid var(--accent-blue); padding: 15px; border-radius: 0 8px 8px 0; margin: 20px 0; }
+        .info-box h3 { color: var(--accent-gold); margin-bottom: 10px; font-size: 1rem; }
+        .info-box ul { list-style: none; color: var(--text-secondary); }
+        .info-box li { padding: 4px 0 4px 20px; position: relative; }
+        .info-box li::before { content: "•"; color: var(--accent-blue); position: absolute; left: 0; }
+
+        /* Buttons */
+        .btn { display: inline-block; padding: 12px 26px; background: var(--accent-blue); color: white; border: none; border-radius: 8px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: all 0.2s; text-decoration: none; }
+        .btn:hover { background: var(--accent-blue-hover); transform: translateY(-1px); }
+        .btn:disabled { background: var(--text-muted); cursor: not-allowed; transform: none; }
+        .btn-secondary { background: transparent; border: 1px solid var(--border-color); color: var(--text-secondary); }
+        .btn-secondary:hover { border-color: var(--accent-blue); color: var(--accent-blue); background: transparent; }
+        .btn-success { background: var(--success); }
+        .btn-success:hover { background: #4dcc61; }
+        .btn-group { display: flex; gap: 12px; justify-content: center; margin-top: 22px; flex-wrap: wrap; }
+
+        /* Test Header */
+        .test-header { display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 12px; margin-bottom: 16px; flex-wrap: wrap; gap: 12px; }
+        .timer { font-size: 1.5rem; font-weight: 700; color: var(--accent-gold); font-family: 'Courier New', monospace; }
+        .timer.warning { color: var(--warning); animation: pulse 1s infinite; }
+        .timer.danger { color: var(--error); animation: pulse 0.5s infinite; }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.6; } }
+        .progress-info { display: flex; align-items: center; gap: 16px; }
+        .question-counter { color: var(--text-secondary); }
+        .section-badge { padding: 5px 11px; border-radius: 20px; font-size: 0.82rem; font-weight: 600; }
+        .section-badge.no-calc { background: var(--error); color: white; }
+        .section-badge.calc { background: var(--success); color: white; }
+        .toolbar { display: flex; gap: 8px; flex-wrap: wrap; }
+        .tool-btn { background: var(--bg-tertiary); border: 1px solid var(--border-color); color: var(--text-secondary); padding: 7px 14px; border-radius: 6px; cursor: pointer; font-size: 0.85rem; transition: all 0.2s; }
+        .tool-btn:hover { border-color: var(--accent-blue); color: var(--accent-blue); }
+
+        /* Progress bar */
+        .progress-bar-wrap { margin-bottom: 14px; }
+        .progress-bar-bg { background: var(--bg-tertiary); border-radius: 6px; height: 6px; overflow: hidden; }
+        .progress-bar-fill { background: var(--accent-blue); height: 100%; border-radius: 6px; transition: width 0.4s ease; }
+        .progress-label { font-size: 0.78rem; color: var(--text-muted); text-align: right; margin-top: 4px; }
+
+        /* Question wrapper */
+        .question-wrapper { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 12px; padding: 24px; margin-bottom: 18px; }
+        .question-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 8px; }
+        .question-number { color: var(--accent-blue); font-size: 0.9rem; font-weight: 600; }
+        .question-topic { color: var(--text-muted); font-size: 0.82rem; background: var(--bg-tertiary); padding: 3px 10px; border-radius: 12px; }
+
+        /* Two-stage system */
+        .stage-panel { border-radius: 10px; padding: 20px; margin-bottom: 14px; transition: all 0.3s; }
+        .stage-panel.stage1-panel { background: rgba(226,183,20,0.05); border: 1px solid rgba(226,183,20,0.3); border-left: 4px solid var(--accent-gold); }
+        .stage-panel.stage2-panel { background: rgba(68,147,248,0.05); border: 1px solid rgba(68,147,248,0.3); border-left: 4px solid var(--accent-blue); }
+        .stage-panel.locked { opacity: 0.45; pointer-events: none; }
+        .stage-panel.completed { opacity: 0.75; }
+        .stage-label { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+        .stage-badge { width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.82rem; flex-shrink: 0; }
+        .stage-badge.s1 { background: var(--accent-gold); color: var(--bg-primary); }
+        .stage-badge.s2 { background: var(--accent-blue); color: white; }
+        .stage-badge.locked { background: var(--bg-tertiary); color: var(--text-muted); }
+        .stage-badge.done { background: var(--success); color: white; }
+        .stage-title { font-weight: 600; font-size: 0.88rem; text-transform: uppercase; letter-spacing: 0.05em; }
+        .stage-title.s1 { color: var(--accent-gold); }
+        .stage-title.s2 { color: var(--accent-blue); }
+        .stage-title.locked { color: var(--text-muted); }
+        .stage-separator { display: flex; align-items: center; gap: 12px; margin: 6px 0 14px 0; color: var(--text-muted); font-size: 0.8rem; }
+        .stage-separator::before, .stage-separator::after { content: ''; flex: 1; height: 1px; background: var(--border-color); }
+
+        /* Question text & options */
+        .q-text { font-size: 1.05rem; line-height: 1.85; margin-bottom: 18px; }
+        .options { display: flex; flex-direction: column; gap: 10px; }
+        .option { display: flex; align-items: center; padding: 13px 18px; background: var(--bg-primary); border: 2px solid var(--border-color); border-radius: 8px; cursor: pointer; transition: all 0.18s; }
+        .option:hover { border-color: var(--accent-blue); background: var(--bg-tertiary); }
+        .option.selected { border-color: var(--accent-blue); background: rgba(68,147,248,0.1); }
+        .option.correct { border-color: var(--success); background: rgba(63,185,80,0.1); }
+        .option.incorrect { border-color: var(--error); background: rgba(248,81,73,0.1); }
+        .option input { display: none; }
+        .option-letter { width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; background: var(--bg-tertiary); border-radius: 50%; margin-right: 14px; font-weight: 600; color: var(--text-secondary); flex-shrink: 0; font-size: 0.88rem; }
+        .option.selected .option-letter { background: var(--accent-blue); color: white; }
+        .option.correct .option-letter { background: var(--success); color: white; }
+        .option.incorrect .option-letter { background: var(--error); color: white; }
+        .option-text { flex: 1; }
+
+        /* Fill-in */
+        .fill-blank { margin-top: 10px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+        .fill-blank input { width: 200px; padding: 11px 15px; background: var(--bg-primary); border: 2px solid var(--border-color); border-radius: 8px; color: var(--text-primary); font-size: 1.05rem; text-align: center; }
+        .fill-blank input:focus { outline: none; border-color: var(--accent-blue); }
+
+        /* Stage feedback */
+        .stage-feedback { margin-top: 14px; padding: 13px 16px; border-radius: 8px; font-size: 0.95rem; line-height: 1.7; animation: fadeIn 0.3s ease; }
+        .stage-feedback.correct { background: rgba(63,185,80,0.1); border: 1px solid var(--success); }
+        .stage-feedback.incorrect { background: rgba(248,81,73,0.08); border: 1px solid rgba(248,81,73,0.4); }
+        .stage-feedback.hint-only { background: rgba(226,183,20,0.08); border: 1px solid rgba(226,183,20,0.35); }
+        .feedback-icon { font-size: 1.1rem; margin-right: 6px; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Stage 1 controls */
+        .stage1-controls { margin-top: 14px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+
+        /* Navigation */
+        .nav-buttons { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; flex-wrap: wrap; gap: 10px; }
+        .flag-btn { background: transparent; border: 1px solid var(--warning); color: var(--warning); padding: 8px 16px; border-radius: 6px; cursor: pointer; font-size: 0.88rem; transition: all 0.2s; }
+        .flag-btn:hover, .flag-btn.flagged { background: var(--warning); color: var(--bg-primary); }
+
+        /* Question nav dots */
+        .question-nav { display: flex; flex-wrap: wrap; gap: 7px; justify-content: center; margin-top: 16px; padding: 18px; background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 12px; }
+        .nav-dot { width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; background: var(--bg-primary); border: 2px solid var(--border-color); border-radius: 7px; cursor: pointer; font-size: 0.8rem; color: var(--text-secondary); transition: all 0.18s; }
+        .nav-dot:hover { border-color: var(--accent-blue); }
+        .nav-dot.current { border-color: var(--accent-blue); background: var(--accent-blue); color: white; }
+        .nav-dot.answered { background: var(--bg-tertiary); border-color: var(--success); color: var(--success); }
+        .nav-dot.partial { border-color: var(--accent-gold); color: var(--accent-gold); }
+        .nav-dot.flagged { border-color: var(--warning); color: var(--warning); }
+        .nav-section-divider { width: 100%; text-align: center; color: var(--text-muted); font-size: 0.78rem; margin: 8px 0 4px 0; }
+
+        /* Modals */
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.82); z-index: 1000; align-items: center; justify-content: center; padding: 20px; }
+        .modal.active { display: flex; }
+        .modal-content { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 12px; max-width: 820px; max-height: 90vh; overflow-y: auto; padding: 28px; position: relative; }
+        .modal-close { position: absolute; top: 14px; right: 14px; background: none; border: none; color: var(--text-secondary); font-size: 1.5rem; cursor: pointer; line-height: 1; }
+        .modal-close:hover { color: var(--text-primary); }
+        .formula-sheet h3 { color: var(--accent-blue); margin: 18px 0 12px 0; padding-bottom: 7px; border-bottom: 1px solid var(--border-color); }
+        .formula-sheet h3:first-child { margin-top: 0; }
+        .formula-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
+        .formula-item { background: var(--bg-primary); padding: 10px 14px; border-radius: 7px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+        .formula-name { color: var(--text-secondary); font-size: 0.9rem; }
+        .formula-eq { color: var(--accent-gold); font-family: 'Times New Roman', serif; font-size: 1.05rem; }
+
+        /* Results */
+        .results-card { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 12px; padding: 40px; text-align: center; }
+        .score-circle { width: 180px; height: 180px; border-radius: 50%; background: conic-gradient(var(--accent-blue) var(--score-pct), var(--bg-primary) 0); display: flex; align-items: center; justify-content: center; margin: 0 auto 26px auto; position: relative; }
+        .score-circle::before { content: ''; position: absolute; width: 148px; height: 148px; background: var(--bg-secondary); border-radius: 50%; }
+        .score-text { position: relative; z-index: 1; }
+        .score-number { font-size: 2.8rem; font-weight: 700; color: var(--accent-blue); }
+        .score-total { color: var(--text-secondary); font-size: 1.1rem; }
+        .score-message { font-size: 1.2rem; margin-bottom: 8px; }
+        .score-message.excellent { color: var(--success); }
+        .score-message.good { color: var(--accent-blue); }
+        .score-message.fair { color: var(--warning); }
+        .score-message.needs-work { color: var(--error); }
+        .ged-threshold { color: var(--text-muted); font-size: 0.88rem; margin-bottom: 22px; }
+        .topic-breakdown { margin-top: 26px; text-align: left; }
+        .topic-breakdown h3 { color: var(--accent-gold); margin-bottom: 16px; text-align: center; }
+        .topic-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border-color); }
+        .topic-name { color: var(--text-secondary); }
+        .topic-score { font-weight: 600; }
+        .topic-score.good { color: var(--success); }
+        .topic-score.fair { color: var(--warning); }
+        .topic-score.poor { color: var(--error); }
+        .stage-score-row { display: flex; justify-content: space-around; margin: 18px 0; padding: 16px; background: var(--bg-tertiary); border-radius: 10px; flex-wrap: wrap; gap: 12px; }
+        .stage-score-item { text-align: center; }
+        .stage-score-item .val { font-size: 1.4rem; font-weight: 700; }
+        .stage-score-item .lbl { font-size: 0.8rem; color: var(--text-muted); margin-top: 3px; }
+
+        /* Review */
+        .review-q { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 12px; padding: 22px; margin-bottom: 16px; }
+        .review-stage { margin: 10px 0; padding: 12px 15px; border-radius: 8px; }
+        .review-stage.correct { background: rgba(63,185,80,0.08); border: 1px solid rgba(63,185,80,0.35); }
+        .review-stage.incorrect { background: rgba(248,81,73,0.07); border: 1px solid rgba(248,81,73,0.3); }
+        .review-stage.skipped { background: rgba(110,118,129,0.1); border: 1px solid var(--border-color); }
+        .review-label { font-weight: 600; margin-bottom: 4px; }
+        .review-label.correct { color: var(--success); }
+        .review-label.incorrect { color: var(--error); }
+        .review-label.skipped { color: var(--text-muted); }
+        .explanation { margin-top: 12px; padding: 13px; background: var(--bg-tertiary); border-radius: 8px; color: var(--text-secondary); font-size: 0.95rem; line-height: 1.7; }
+
+        /* Util */
+        .text-center { text-align: center; }
+        .mt-16 { margin-top: 16px; }
+        .hidden { display: none !important; }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .header h1 { font-size: 1.5rem; }
+            .welcome-card { padding: 24px; }
+            .question-wrapper { padding: 18px; }
+            .stage-panel { padding: 15px; }
+            .test-header { flex-direction: column; text-align: center; }
+            .nav-dot { width: 30px; height: 30px; font-size: 0.72rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <!-- Header -->
+    <header class="header">
+        <h1>GED Mathematical Reasoning</h1>
+        <p class="subtitle">Two-Stage Practice Test</p>
+        <p class="library-name">Plainfield Public Library &mdash; Adult Literacy Program</p>
+    </header>
+
+    <!-- ===================== WELCOME SCREEN ===================== -->
+    <div id="welcome-screen" class="screen active">
+        <div class="welcome-card">
+            <h2>Welcome to Your Practice Test</h2>
+            <form id="registration-form">
+                <div class="form-group">
+                    <label for="student-name">Your Name *</label>
+                    <input type="text" id="student-name" placeholder="Enter your full name" required>
+                </div>
+                <div class="form-group">
+                    <label for="student-email">Email (optional)</label>
+                    <input type="email" id="student-email" placeholder="your.email@example.com">
+                </div>
+                <div class="info-box">
+                    <h3>How This Test Works</h3>
+                    <ul>
+                        <li>46 questions &mdash; 115 minutes</li>
+                        <li>Part 1: Questions 1&ndash;5 (NO calculator)</li>
+                        <li>Part 2: Questions 6&ndash;46 (calculator allowed)</li>
+                        <li><strong>Each question has 2 stages:</strong> a Foundation Step, then the Main Question</li>
+                        <li>Stage 1 gives instant feedback and hints</li>
+                        <li>Your score is based on Stage 2 answers</li>
+                        <li>Progress is saved automatically</li>
+                    </ul>
+                </div>
+                <div class="btn-group">
+                    <button type="submit" class="btn">Start Test</button>
+                    <button type="button" class="btn btn-secondary" onclick="checkSavedProgress()">Resume Test</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================== TEST SCREEN ===================== -->
+    <div id="test-screen" class="screen">
+        <div class="test-header">
+            <div class="progress-info">
+                <span class="question-counter">Question <span id="current-q">1</span> of 46</span>
+                <span id="section-badge" class="section-badge no-calc">No Calculator</span>
+            </div>
+            <div class="toolbar">
+                <button class="tool-btn" onclick="openModal('formula-modal')">Formula Sheet</button>
+                <button class="tool-btn" onclick="openModal('calc-modal')">Calculator Help</button>
+            </div>
+            <div class="timer" id="timer">115:00</div>
+        </div>
+
+        <div class="progress-bar-wrap">
+            <div class="progress-bar-bg"><div class="progress-bar-fill" id="progress-fill" style="width:0%"></div></div>
+            <div class="progress-label" id="progress-label">0 of 46 main questions answered</div>
+        </div>
+
+        <div id="question-container"></div>
+
+        <div class="nav-buttons">
+            <button class="btn btn-secondary" id="prev-btn" onclick="prevQuestion()">&#8592; Previous</button>
+            <button class="flag-btn" id="flag-btn" onclick="toggleFlag()">&#9873; Flag</button>
+            <button class="btn" id="next-btn" onclick="nextQuestion()">Next &#8594;</button>
+        </div>
+
+        <div class="question-nav" id="question-nav"></div>
+
+        <div class="text-center mt-16">
+            <button class="btn" style="background:var(--warning);color:#000;" onclick="confirmSubmit()">Submit Test</button>
+        </div>
+    </div>
+
+    <!-- ===================== RESULTS SCREEN ===================== -->
+    <div id="results-screen" class="screen">
+        <div class="results-card">
+            <h2 style="color:var(--accent-blue);margin-bottom:24px;">Test Complete!</h2>
+            <div class="score-circle" id="score-circle">
+                <div class="score-text">
+                    <div class="score-number" id="score-number">0</div>
+                    <div class="score-total">/ 46</div>
+                </div>
+            </div>
+            <p class="score-message" id="score-message"></p>
+            <p class="ged-threshold">GED passing threshold: ~65% correct (30/46)</p>
+            <p style="color:var(--text-secondary);margin-bottom:16px;">Time: <span id="time-taken">--:--</span></p>
+            <div class="stage-score-row">
+                <div class="stage-score-item">
+                    <div class="val" id="s1-score" style="color:var(--accent-gold);">0/46</div>
+                    <div class="lbl">Stage 1 (Foundation)</div>
+                </div>
+                <div class="stage-score-item">
+                    <div class="val" id="s2-score" style="color:var(--accent-blue);">0/46</div>
+                    <div class="lbl">Stage 2 (Scored)</div>
+                </div>
+            </div>
+            <div class="topic-breakdown" id="topic-breakdown"><h3>Performance by Topic</h3></div>
+            <div class="btn-group mt-16">
+                <button class="btn" onclick="reviewAnswers()">Review All Answers</button>
+                <button class="btn btn-secondary" onclick="retakeTest()">Take Another Test</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================== REVIEW SCREEN ===================== -->
+    <div id="review-screen" class="screen">
+        <div class="test-header">
+            <h2 style="color:var(--accent-blue);">Answer Review</h2>
+            <button class="btn btn-secondary" onclick="showScreen('results-screen')">Back to Results</button>
+        </div>
+        <div id="review-container"></div>
+    </div>
+</div>
+
+<!-- =================== FORMULA MODAL =================== -->
+<div class="modal" id="formula-modal">
+    <div class="modal-content formula-sheet">
+        <button class="modal-close" onclick="closeModal('formula-modal')">&times;</button>
+        <h2 style="color:var(--accent-blue);margin-bottom:18px;">GED Mathematics Formula Sheet</h2>
+        <h3>Area</h3>
+        <div class="formula-grid">
+            <div class="formula-item"><span class="formula-name">Square</span><span class="formula-eq">A = s&sup2;</span></div>
+            <div class="formula-item"><span class="formula-name">Rectangle</span><span class="formula-eq">A = lw</span></div>
+            <div class="formula-item"><span class="formula-name">Parallelogram</span><span class="formula-eq">A = bh</span></div>
+            <div class="formula-item"><span class="formula-name">Triangle</span><span class="formula-eq">A = &frac12;bh</span></div>
+            <div class="formula-item"><span class="formula-name">Trapezoid</span><span class="formula-eq">A = &frac12;h(b&sub1;+b&sub2;)</span></div>
+            <div class="formula-item"><span class="formula-name">Circle</span><span class="formula-eq">A = &pi;r&sup2;</span></div>
+        </div>
+        <h3>Perimeter &amp; Circumference</h3>
+        <div class="formula-grid">
+            <div class="formula-item"><span class="formula-name">Square</span><span class="formula-eq">P = 4s</span></div>
+            <div class="formula-item"><span class="formula-name">Rectangle</span><span class="formula-eq">P = 2l + 2w</span></div>
+            <div class="formula-item"><span class="formula-name">Triangle</span><span class="formula-eq">P = s&sub1;+s&sub2;+s&sub3;</span></div>
+            <div class="formula-item"><span class="formula-name">Circle</span><span class="formula-eq">C = 2&pi;r = &pi;d</span></div>
+        </div>
+        <h3>Surface Area &amp; Volume</h3>
+        <div class="formula-grid">
+            <div class="formula-item"><span class="formula-name">Rect. Prism SA</span><span class="formula-eq">SA = 2lw+2lh+2wh</span></div>
+            <div class="formula-item"><span class="formula-name">Cylinder SA</span><span class="formula-eq">SA = 2&pi;r(r+h)</span></div>
+            <div class="formula-item"><span class="formula-name">Rect. Prism V</span><span class="formula-eq">V = lwh</span></div>
+            <div class="formula-item"><span class="formula-name">Cylinder V</span><span class="formula-eq">V = &pi;r&sup2;h</span></div>
+            <div class="formula-item"><span class="formula-name">Pyramid V</span><span class="formula-eq">V = &frac13;Bh</span></div>
+            <div class="formula-item"><span class="formula-name">Cone V</span><span class="formula-eq">V = &frac13;&pi;r&sup2;h</span></div>
+            <div class="formula-item"><span class="formula-name">Sphere V</span><span class="formula-eq">V = &frac43;&pi;r&sup3;</span></div>
+        </div>
+        <h3>Algebra</h3>
+        <div class="formula-grid">
+            <div class="formula-item"><span class="formula-name">Slope</span><span class="formula-eq">m = (y&sub2;&minus;y&sub1;)/(x&sub2;&minus;x&sub1;)</span></div>
+            <div class="formula-item"><span class="formula-name">Slope-intercept</span><span class="formula-eq">y = mx + b</span></div>
+            <div class="formula-item"><span class="formula-name">Quadratic</span><span class="formula-eq">y = ax&sup2; + bx + c</span></div>
+            <div class="formula-item"><span class="formula-name">Quadratic Formula</span><span class="formula-eq">x = (&minus;b &plusmn; &radic;(b&sup2;&minus;4ac)) / 2a</span></div>
+            <div class="formula-item"><span class="formula-name">Pythagorean</span><span class="formula-eq">a&sup2; + b&sup2; = c&sup2;</span></div>
+            <div class="formula-item"><span class="formula-name">Simple Interest</span><span class="formula-eq">I = Prt</span></div>
+            <div class="formula-item"><span class="formula-name">Distance</span><span class="formula-eq">d = rt</span></div>
+        </div>
+        <p style="color:var(--text-muted);margin-top:18px;text-align:center;">&pi; &asymp; 3.14 &nbsp;|&nbsp; 1 ft = 12 in &nbsp;|&nbsp; 1 yd = 3 ft &nbsp;|&nbsp; 1 mile = 5,280 ft &nbsp;|&nbsp; 1 kg &asymp; 2.2 lb</p>
+    </div>
+</div>
+
+<!-- =================== CALCULATOR MODAL =================== -->
+<div class="modal" id="calc-modal">
+    <div class="modal-content">
+        <button class="modal-close" onclick="closeModal('calc-modal')">&times;</button>
+        <h2 style="color:var(--accent-blue);margin-bottom:18px;">TI-30XS MultiView Calculator</h2>
+        <div class="info-box"><h3>Basic Operations</h3><p>Enter in standard order. Calculator follows order of operations (PEMDAS) automatically.</p></div>
+        <div class="info-box"><h3>Fractions</h3><p>Use the <strong>n/d</strong> key to enter fractions. Press <strong>2nd + n/d</strong> to switch between fraction and decimal.</p></div>
+        <div class="info-box"><h3>Powers &amp; Roots</h3><p><strong>x&sup2;</strong> for squares &nbsp;|&nbsp; <strong>^</strong> for other powers &nbsp;|&nbsp; <strong>2nd + x&sup2;</strong> for square roots</p></div>
+        <div class="info-box"><h3>Negatives</h3><p>Use the <strong>(&minus;)</strong> key (not the subtraction key) for negative numbers.</p></div>
+        <p style="color:var(--warning);margin-top:18px;text-align:center;font-weight:600;">⚠ NO calculator for Questions 1&ndash;5!</p>
+    </div>
+</div>
+
+<!-- =================== SUBMIT MODAL =================== -->
+<div class="modal" id="submit-modal">
+    <div class="modal-content" style="max-width:400px;text-align:center;">
+        <h2 style="color:var(--accent-gold);margin-bottom:18px;">Submit Test?</h2>
+        <p id="submit-warning" style="color:var(--text-secondary);margin-bottom:20px;"></p>
+        <div class="btn-group">
+            <button class="btn" onclick="submitTest()">Yes, Submit</button>
+            <button class="btn btn-secondary" onclick="closeModal('submit-modal')">Continue Test</button>
+        </div>
+    </div>
+</div>
+
+<script>
+// =============================================================================
+// QUESTION BANK  —  46 Questions, each with Stage 1 (foundation) + Stage 2 (scored)
+// =============================================================================
+const questions = [
+  // ── Q1 ──────────────────────────────────────────────────────────────────
+  { id:1, section:1, topic:"Measurement & Units",
+    stage1:{ prompt:"Before solving: How many inches are in 1 yard?",
+      type:"multiple", options:["12 inches","24 inches","36 inches","48 inches"], answer:2,
+      hint:"1 yard = 3 feet, and 1 foot = 12 inches. So 3 × 12 = <strong>36 inches</strong> per yard." },
+    stage2:{ text:"11 yards, 6 feet, and 4 inches equals how many inches total?",
+      type:"multiple", options:["388","468","472","476"], answer:2,
+      explanation:"11 yards = 11 × 36 = 396 in. &nbsp; 6 feet = 6 × 12 = 72 in. &nbsp; Total = 396 + 72 + 4 = <strong>472 inches</strong>." }
+  },
+  // ── Q2 ──────────────────────────────────────────────────────────────────
+  { id:2, section:1, topic:"Linear Equations",
+    stage1:{ prompt:"To solve 2x − 5 = 83, what is the FIRST step?",
+      type:"multiple", options:["Divide both sides by 2","Add 5 to both sides","Subtract 2 from both sides","Multiply both sides by 5"], answer:1,
+      hint:"Isolate the variable term first: add 5 to both sides → 2x = 88. Then divide by 2." },
+    stage2:{ text:"5 less than twice a positive integer is 83. What is the integer?",
+      type:"multiple", options:["39","41","42","44"], answer:3,
+      explanation:"Let x be the integer. 2x − 5 = 83. Add 5: 2x = 88. Divide by 2: x = <strong>44</strong>." }
+  },
+  // ── Q3 ──────────────────────────────────────────────────────────────────
+  { id:3, section:1, topic:"Percent",
+    stage1:{ prompt:"If an item has a 15% discount, what percent of the original price do you actually PAY?",
+      type:"multiple", options:["15%","70%","85%","90%"], answer:2,
+      hint:"You pay 100% − 15% = <strong>85%</strong> of the price. Decimal multiplier: 0.85." },
+    stage2:{ text:"A shirt costing $200 is discounted 15%. After a month, the shirt is discounted another 15%. Which expression gives the final selling price?",
+      type:"multiple", options:["(200)(0.70)","(200) – 200(0.30)","(200)(0.15) – (200)(0.15)","(200)(0.85)(0.85)"], answer:3,
+      explanation:"Each 15% discount applies a multiplier of 0.85. Two consecutive discounts: 200 × 0.85 × 0.85 = <strong>(200)(0.85)(0.85)</strong>." }
+  },
+  // ── Q4 ──────────────────────────────────────────────────────────────────
+  { id:4, section:1, topic:"Linear Equations",
+    stage1:{ prompt:"To check if the point (x, y) lies on a line, you should:",
+      type:"multiple", options:["Graph the line and estimate","Substitute (x, y) values into the equation","Find only the slope","Calculate only the y-intercept"], answer:1,
+      hint:"Substitute the coordinates into the equation. If both sides are equal, the point is on the line." },
+    stage2:{ text:"Which of the following points lies on the line 2x + 4y = 10?",
+      type:"multiple", options:["(2, 1)","(−1, 3)","(−2, 2)","(2, 2)"], answer:1,
+      explanation:"Test (−1, 3): 2(−1) + 4(3) = −2 + 12 = 10 ✓. Answer: <strong>(−1, 3)</strong>." }
+  },
+  // ── Q5 ──────────────────────────────────────────────────────────────────
+  { id:5, section:1, topic:"Order of Operations",
+    stage1:{ prompt:"Using PEMDAS, evaluate 8 × (−2). What is the result?",
+      type:"multiple", options:["−6","−10","−16","16"], answer:2,
+      hint:"Multiplication: 8 × (−2) = <strong>−16</strong>. Positive × negative = negative." },
+    stage2:{ text:"5 + 8 × (−2) − [4 + 2² × 5] ÷ 6 = ?",
+      type:"fill", answer:"-15", acceptedAnswers:["-15","-15.0"],
+      explanation:"2² = 4. [4 + 4×5] = [4+20] = 24. &nbsp; 8×(−2) = −16. &nbsp; 24÷6 = 4. &nbsp; 5 + (−16) − 4 = <strong>−15</strong>." }
+  },
+  // ── Q6 ──────────────────────────────────────────────────────────────────
+  { id:6, section:2, topic:"Percent",
+    stage1:{ prompt:"A car's price drops from $20,000 to $16,000. What is the dollar decrease?",
+      type:"fill", answer:"4000", acceptedAnswers:["4000","4,000","$4000","$4,000"],
+      hint:"$20,000 − $16,000 = <strong>$4,000</strong>. Divide by original to get the percent." },
+    stage2:{ text:"The price of a car was $20,000 in 2014, $16,000 in 2015, and $12,800 in 2016. What is the annual rate of depreciation?",
+      type:"multiple", options:["15%","20%","25%","30%"], answer:1,
+      explanation:"(20000 − 16000) ÷ 20000 = 4000 ÷ 20000 = <strong>20%</strong>. Verify: (16000 − 12800) ÷ 16000 = 20% ✓" }
+  },
+  // ── Q7 ──────────────────────────────────────────────────────────────────
+  { id:7, section:2, topic:"Volume",
+    stage1:{ prompt:"If a box's length is 27 cm and the width is one-third of the length, what is the width?",
+      type:"fill", answer:"9", acceptedAnswers:["9","9 cm"],
+      hint:"Width = Length ÷ 3 = 27 ÷ 3 = <strong>9 cm</strong>. Then height = 9 ÷ 3 = 3 cm." },
+    stage2:{ text:"The width of a box is one-third of its length. The height is one-third of its width. If the length is 27 cm, what is the volume?",
+      type:"multiple", options:["81 cm³","162 cm³","243 cm³","729 cm³"], answer:3,
+      explanation:"L=27, W=9, H=3. Volume = 27 × 9 × 3 = <strong>729 cm³</strong>." }
+  },
+  // ── Q8 ──────────────────────────────────────────────────────────────────
+  { id:8, section:2, topic:"Percent",
+    stage1:{ prompt:"If 60% of A equals 20% of B, which equation is correct?",
+      type:"multiple", options:["0.60A = 0.20B","60A = 20B ÷ 100","A ÷ 0.60 = B ÷ 0.20","0.20A = 0.60B"], answer:0,
+      hint:"60% of A = 0.60A. &nbsp; 20% of B = 0.20B. &nbsp; Set equal: <strong>0.60A = 0.20B</strong>." },
+    stage2:{ text:"If 60% of A is 20% of B, then B is what percent of A?",
+      type:"multiple", options:["3%","30%","200%","300%"], answer:3,
+      explanation:"0.60A = 0.20B → B = (0.60 ÷ 0.20)A = 3A. So B = <strong>300%</strong> of A." }
+  },
+  // ── Q9 ──────────────────────────────────────────────────────────────────
+  { id:9, section:2, topic:"Counting Principle",
+    stage1:{ prompt:"If you have 6 shirts and 3 pairs of slacks (no ties yet), how many shirt-slacks combinations exist?",
+      type:"fill", answer:"18", acceptedAnswers:["18"],
+      hint:"Fundamental Counting Principle: multiply choices. 6 × 3 = <strong>18 combinations</strong>." },
+    stage2:{ text:"How many possible outfit combinations come from six shirts, three slacks, and five ties?",
+      type:"fill", answer:"90", acceptedAnswers:["90"],
+      explanation:"6 × 3 × 5 = <strong>90</strong> combinations." }
+  },
+  // ── Q10 ─────────────────────────────────────────────────────────────────
+  { id:10, section:2, topic:"Trigonometry",
+    stage1:{ prompt:"In a right triangle, cos(60°) = adjacent ÷ hypotenuse. What is the value of cos(60°)?",
+      type:"multiple", options:["0.25","0.50","0.75","1.00"], answer:1,
+      hint:"cos(60°) = <strong>0.5</strong>. So if adjacent = 30 ft, then hypotenuse = 30 ÷ 0.5 = 60 ft." },
+    stage2:{ text:"A ladder leans against a wall forming a 60° angle with the ground. If the bottom is 30 feet from the wall, how long is the ladder?",
+      type:"multiple", options:["30 feet","40 feet","50 feet","60 feet"], answer:3,
+      explanation:"cos(60°) = adjacent/hypotenuse = 30/L → L = 30 ÷ 0.5 = <strong>60 feet</strong>." }
+  },
+  // ── Q11 ─────────────────────────────────────────────────────────────────
+  { id:11, section:2, topic:"Linear Equations",
+    stage1:{ prompt:"In the equation (24 − x) / x = 3, what is the first step to solve for x?",
+      type:"multiple", options:["Multiply both sides by x","Add x to both sides","Divide both sides by 24","Subtract 3 from both sides"], answer:0,
+      hint:"Multiply both sides by x: 24 − x = 3x. Then combine: 24 = 4x." },
+    stage2:{ text:"When a number is subtracted from 24 and the difference is divided by that number, the result is 3. What is the number?",
+      type:"multiple", options:["2","4","6","12"], answer:2,
+      explanation:"(24−x)/x = 3 → 24−x = 3x → 24 = 4x → x = <strong>6</strong>." }
+  },
+  // ── Q12 ─────────────────────────────────────────────────────────────────
+  { id:12, section:2, topic:"Angles",
+    stage1:{ prompt:"Two supplementary angles always add up to:",
+      type:"multiple", options:["90°","180°","270°","360°"], answer:1,
+      hint:"Supplementary angles sum to <strong>180°</strong>. (Complementary = 90°.)" },
+    stage2:{ text:"An angle is equal to one-fifth of its supplement. What is the measure of that angle?",
+      type:"multiple", options:["20°","30°","45°","60°"], answer:1,
+      explanation:"Let x = the angle, 5x = supplement. x + 5x = 180° → 6x = 180° → x = <strong>30°</strong>." }
+  },
+  // ── Q13 ─────────────────────────────────────────────────────────────────
+  { id:13, section:2, topic:"Ratios",
+    stage1:{ prompt:"John traveled 150 km in 6 hours. What was his average speed?",
+      type:"multiple", options:["20 km/h","25 km/h","30 km/h","45 km/h"], answer:1,
+      hint:"Speed = Distance ÷ Time = 150 ÷ 6 = <strong>25 km/h</strong>." },
+    stage2:{ text:"John traveled 150 km in 6 hours and Alice traveled 180 km in 4 hours. What is the ratio of John's speed to Alice's speed?",
+      type:"multiple", options:["3:2","2:3","5:9","5:6"], answer:2,
+      explanation:"John = 25 km/h, Alice = 180÷4 = 45 km/h. Ratio = 25:45 = <strong>5:9</strong>." }
+  },
+  // ── Q14 ─────────────────────────────────────────────────────────────────
+  { id:14, section:2, topic:"Percent",
+    stage1:{ prompt:"40% of a class are girls. If there are 100 students total, how many are girls?",
+      type:"fill", answer:"40", acceptedAnswers:["40"],
+      hint:"40% × 100 = 0.40 × 100 = <strong>40 girls</strong>." },
+    stage2:{ text:"If 40% of a class are girls, and 25% of the girls play tennis, what percent of the entire class plays tennis?",
+      type:"multiple", options:["10%","15%","20%","40%"], answer:0,
+      explanation:"40% × 25% = 0.40 × 0.25 = 0.10 = <strong>10%</strong> of the class." }
+  },
+  // ── Q15 ─────────────────────────────────────────────────────────────────
+  { id:15, section:2, topic:"Systems of Equations",
+    stage1:{ prompt:"To eliminate x from the system 3x − 4y = −20 and −x + 2y = 10, multiply the second equation by:",
+      type:"multiple", options:["2","3","−2","−3"], answer:1,
+      hint:"Multiply second by 3: −3x + 6y = 30. Add to first equation: 2y = 10 → y = 5." },
+    stage2:{ text:"What is the value of y?<br>3x − 4y = −20<br>−x + 2y = 10",
+      type:"fill", answer:"5", acceptedAnswers:["5","5.0"],
+      explanation:"Multiply 2nd by 3: −3x + 6y = 30. Add to 1st: 2y = 10 → y = <strong>5</strong>." }
+  },
+  // ── Q16 ─────────────────────────────────────────────────────────────────
+  { id:16, section:2, topic:"Distance & Speed",
+    stage1:{ prompt:"Add the distances from the first 5 hours: 40 + 45 + 50 + 35 + 55 = ?",
+      type:"fill", answer:"225", acceptedAnswers:["225","225 km"],
+      hint:"40 + 45 + 50 + 35 + 55 = <strong>225 km</strong>." },
+    stage2:{ text:"In five successive hours, a car travels 40, 45, 50, 35, and 55 km. In the next five hours it travels at 50 km/h. What is the total distance in 10 hours?",
+      type:"multiple", options:["425 km","450 km","475 km","500 km"], answer:2,
+      explanation:"First 5 hrs: 225 km. Next 5 hrs: 50×5 = 250 km. Total = 225 + 250 = <strong>475 km</strong>." }
+  },
+  // ── Q17 ─────────────────────────────────────────────────────────────────
+  { id:17, section:2, topic:"Distance & Speed",
+    stage1:{ prompt:"The formula d = r × t (distance = rate × time). Rearranged, the formula for time is:",
+      type:"multiple", options:["t = d × r","t = d ÷ r","t = r ÷ d","t = d + r"], answer:1,
+      hint:"Divide both sides by r: t = d/r. Time = Distance ÷ Rate." },
+    stage2:{ text:"How long does a 420-mile trip take at 50 miles per hour?",
+      type:"multiple", options:["4 hours","6 hours 24 minutes","8 hours 24 minutes","8 hours 30 minutes"], answer:2,
+      explanation:"Time = 420 ÷ 50 = 8.4 hours. 0.4 × 60 = 24 min. Answer: <strong>8 hours 24 minutes</strong>." }
+  },
+  // ── Q18 ─────────────────────────────────────────────────────────────────
+  { id:18, section:2, topic:"Number Sense",
+    stage1:{ prompt:"What is the smallest 4-digit number?",
+      type:"multiple", options:["999","1000","1001","9999"], answer:1,
+      hint:"The smallest 4-digit number is <strong>1000</strong>. The largest is 9999." },
+    stage2:{ text:"What is the difference between the largest 4-digit number and the smallest 4-digit number?",
+      type:"multiple", options:["6666","6789","8888","8999"], answer:3,
+      explanation:"9999 − 1000 = <strong>8999</strong>." }
+  },
+  // ── Q19 ─────────────────────────────────────────────────────────────────
+  { id:19, section:2, topic:"Exponents",
+    stage1:{ prompt:"What is 6² (six squared)?",
+      type:"fill", answer:"36", acceptedAnswers:["36"],
+      hint:"6² = 6 × 6 = <strong>36</strong>. Then 6³ = 36 × 6 = 216, and 6⁴ = 216 × 6 = 1296." },
+    stage2:{ text:"What is the value of 6⁴?",
+      type:"fill", answer:"1296", acceptedAnswers:["1296"],
+      explanation:"6⁴ = 6 × 6 × 6 × 6 = <strong>1296</strong>." }
+  },
+  // ── Q20 ─────────────────────────────────────────────────────────────────
+  { id:20, section:2, topic:"Pythagorean Theorem",
+    stage1:{ prompt:"State the Pythagorean theorem for a right triangle with legs a, b and hypotenuse c:",
+      type:"multiple", options:["a + b = c","a² + b² = c²","a² − b² = c²","2a + 2b = c"], answer:1,
+      hint:"a² + b² = c². Here: 6² + 8² = 36 + 64 = 100, so c = √100 = 10." },
+    stage2:{ text:"Right triangle ABC has legs of lengths 6 cm (AB) and 8 cm (AC). What is the length of the hypotenuse BC?",
+      type:"multiple", options:["4 cm","6 cm","8 cm","10 cm"], answer:3,
+      explanation:"6² + 8² = 36 + 64 = 100. c = √100 = <strong>10 cm</strong>." }
+  },
+  // ── Q21 ─────────────────────────────────────────────────────────────────
+  { id:21, section:2, topic:"Ratios",
+    stage1:{ prompt:"In a 2:3 ratio of boys to girls, what is the total number of parts in the ratio?",
+      type:"multiple", options:["2","3","5","6"], answer:2,
+      hint:"2 parts boys + 3 parts girls = <strong>5 total parts</strong>. Each part = 600 ÷ 5 = 120." },
+    stage2:{ text:"The ratio of boys to girls in a school is 2:3. If there are 600 students, how many boys are there?",
+      type:"fill", answer:"240", acceptedAnswers:["240"],
+      explanation:"Each part = 600 ÷ 5 = 120. Boys = 2 × 120 = <strong>240</strong>." }
+  },
+  // ── Q22 ─────────────────────────────────────────────────────────────────
+  { id:22, section:2, topic:"Percent",
+    stage1:{ prompt:"To find what percent 25 is of 20, which calculation do you use?",
+      type:"multiple", options:["20 ÷ 25 × 100","25 ÷ 20 × 100","25 × 20 ÷ 100","20 × 25"], answer:1,
+      hint:"Percent = (part ÷ whole) × 100 = (25 ÷ 20) × 100 = 125%." },
+    stage2:{ text:"25 is what percent of 20?",
+      type:"multiple", options:["20%","25%","125%","150%"], answer:2,
+      explanation:"25 ÷ 20 × 100 = 1.25 × 100 = <strong>125%</strong>." }
+  },
+  // ── Q23 ─────────────────────────────────────────────────────────────────
+  { id:23, section:2, topic:"Area",
+    stage1:{ prompt:"What is the formula for the area of a trapezoid with parallel sides b₁, b₂ and height h?",
+      type:"multiple", options:["A = b₁ × b₂","A = ½h(b₁ + b₂)","A = h(b₁ + b₂)","A = 2h + b₁ + b₂"], answer:1,
+      hint:"A = ½h(b₁ + b₂). First find h from the perimeter: 54 − 18 − 12 − 14 = 10." },
+    stage2:{ text:"The perimeter of a trapezoid is 54. The parallel sides are 12 and 14, and one non-parallel side is 18. What is its area?",
+      type:"fill", answer:"130", acceptedAnswers:["130"],
+      explanation:"Fourth side (height) = 54 − 18 − 12 − 14 = 10. Area = ½ × 10 × (12+14) = 5 × 26 = <strong>130</strong>." }
+  },
+  // ── Q24 ─────────────────────────────────────────────────────────────────
+  { id:24, section:2, topic:"Fractions",
+    stage1:{ prompt:"Calculate: ⅔ of 18 = ?",
+      type:"fill", answer:"12", acceptedAnswers:["12"],
+      hint:"⅔ × 18 = (2 × 18) ÷ 3 = 36 ÷ 3 = <strong>12</strong>." },
+    stage2:{ text:"Two-thirds of 18 is equal to 2/5 of what number?",
+      type:"multiple", options:["12","20","30","60"], answer:2,
+      explanation:"⅔ × 18 = 12. Then 12 = (2/5) × x → x = 12 × (5/2) = <strong>30</strong>." }
+  },
+  // ── Q25 ─────────────────────────────────────────────────────────────────
+  { id:25, section:2, topic:"Percent",
+    stage1:{ prompt:"A price of D dollars decreases by 20%. The new price as a decimal multiplier of D is:",
+      type:"multiple", options:["0.20D","0.70D","0.80D","1.20D"], answer:2,
+      hint:"After a 20% decrease, you keep 100% − 20% = <strong>80% = 0.80</strong> of the price." },
+    stage2:{ text:"A computer's price is D dollars. It decreased 20% in January, then increased 10% in February. What is the final price?",
+      type:"multiple", options:["0.80 D","0.88 D","0.90 D","1.20 D"], answer:1,
+      explanation:"After 20% decrease: 0.80D. After 10% increase: 0.80D × 1.10 = <strong>0.88D</strong>." }
+  },
+  // ── Q26 ─────────────────────────────────────────────────────────────────
+  { id:26, section:2, topic:"Circles",
+    stage1:{ prompt:"If the area of a circle is 64π and A = πr², what is the radius r?",
+      type:"multiple", options:["4","6","8","16"], answer:2,
+      hint:"πr² = 64π → r² = 64 → r = √64 = <strong>8</strong>." },
+    stage2:{ text:"The area of a circle is 64π. What is the circumference?",
+      type:"multiple", options:["8π","16π","32π","64π"], answer:1,
+      explanation:"r = 8. Circumference = 2πr = 2π(8) = <strong>16π</strong>." }
+  },
+  // ── Q27 ─────────────────────────────────────────────────────────────────
+  { id:27, section:2, topic:"Percent",
+    stage1:{ prompt:"A shirt originally costs $40 and now sells for $28. What is the dollar discount?",
+      type:"fill", answer:"12", acceptedAnswers:["12","$12"],
+      hint:"Discount = $40 − $28 = <strong>$12</strong>." },
+    stage2:{ text:"A $40 shirt now selling for $28 is discounted by what percent?",
+      type:"multiple", options:["20%","30%","40%","60%"], answer:1,
+      explanation:"Discount % = (40−28)/40 × 100 = 12/40 × 100 = <strong>30%</strong>." }
+  },
+  // ── Q28 ─────────────────────────────────────────────────────────────────
+  { id:28, section:2, topic:"Inequalities",
+    stage1:{ prompt:"A worker's income starts at $24,000 and increases $2,000 per year. After x years, the income formula is:",
+      type:"multiple", options:["24000 − 2000x","2000x","24000 + 2000x","24000 × 2000x"], answer:2,
+      hint:"Starting salary + (yearly increase × years) = <strong>24000 + 2000x</strong>." },
+    stage2:{ text:"In 1999, a worker's income increased $2,000/year starting from $24,000. Which equation represents income GREATER than average? (I = income, x = years after 1999)",
+      type:"multiple", options:["I > 2000x + 24000","I > −2000x + 24000","I < −2000x + 24000","I < 2000x − 24000"], answer:0,
+      explanation:"Average income = 24000 + 2000x. Greater than average: <strong>I > 2000x + 24000</strong>." }
+  },
+  // ── Q29 ─────────────────────────────────────────────────────────────────
+  { id:29, section:2, topic:"Percent",
+    stage1:{ prompt:"Calculate: 1.75 ÷ 1.25 = ?",
+      type:"fill", answer:"1.4", acceptedAnswers:["1.4","1.40"],
+      hint:"1.75 ÷ 1.25 = <strong>1.4</strong>. Multiply by 100 to get the percentage: 140%." },
+    stage2:{ text:"Gasoline price increased from $1.25 to $1.75 per gallon. The new price is what percent of the original?",
+      type:"multiple", options:["72%","120%","140%","160%"], answer:2,
+      explanation:"1.75 ÷ 1.25 × 100 = 1.4 × 100 = <strong>140%</strong>." }
+  },
+  // ── Q30 ─────────────────────────────────────────────────────────────────
+  { id:30, section:2, topic:"Pythagorean Theorem",
+    stage1:{ prompt:"A boat travels 40 miles south then 30 miles east. These two paths form:",
+      type:"multiple", options:["A straight line","A right triangle","A rectangle","A circle"], answer:1,
+      hint:"South and east are perpendicular (90°), forming the two <strong>legs</strong> of a right triangle. Use a² + b² = c²." },
+    stage2:{ text:"A boat sails 40 miles south and 30 miles east. How far is the boat from its starting point?",
+      type:"multiple", options:["45 miles","50 miles","60 miles","70 miles"], answer:1,
+      explanation:"40² + 30² = 1600 + 900 = 2500. Distance = √2500 = <strong>50 miles</strong>." }
+  },
+  // ── Q31 ─────────────────────────────────────────────────────────────────
+  { id:31, section:2, topic:"Number Theory",
+    stage1:{ prompt:"Which of the following is a prime number?",
+      type:"multiple", options:["1","4","7","9"], answer:2,
+      hint:"7 is prime (divisible only by 1 and 7). Consecutive prime products: 2×3=6, <strong>3×5=15</strong>, 5×7=35." },
+    stage2:{ text:"Which of the following could be the product of two consecutive prime numbers?",
+      type:"multiple", options:["2","10","14","15"], answer:3,
+      explanation:"3 × 5 = <strong>15</strong>. That's the only consecutive prime product listed." }
+  },
+  // ── Q32 ─────────────────────────────────────────────────────────────────
+  { id:32, section:2, topic:"Percent",
+    stage1:{ prompt:"Sophia paid $530.40 for a sofa regularly priced at $624. What was the discount amount?",
+      type:"fill", answer:"93.60", acceptedAnswers:["93.60","93.6","$93.60","$93.6"],
+      hint:"$624 − $530.40 = <strong>$93.60</strong>." },
+    stage2:{ text:"Sophia purchased a sofa for $530.40. The sofa is regularly priced at $624. What was the percent discount?",
+      type:"multiple", options:["12%","15%","20%","25%"], answer:1,
+      explanation:"93.60 ÷ 624 × 100 = 0.15 × 100 = <strong>15%</strong>." }
+  },
+  // ── Q33 ─────────────────────────────────────────────────────────────────
+  { id:33, section:2, topic:"Word Problems",
+    stage1:{ prompt:"Mia's score is twice Ava's score. If Mia scored 60, what is Ava's score?",
+      type:"fill", answer:"30", acceptedAnswers:["30"],
+      hint:"Mia = 2 × Ava → 60 = 2 × Ava → Ava = <strong>30</strong>." },
+    stage2:{ text:"Emma's score was half of Ava's, and Mia's score was twice Ava's. If Mia scored 60, what is Emma's score?",
+      type:"multiple", options:["12","15","20","30"], answer:1,
+      explanation:"Ava = 30. Emma = Ava ÷ 2 = 30 ÷ 2 = <strong>15</strong>." }
+  },
+  // ── Q34 ─────────────────────────────────────────────────────────────────
+  { id:34, section:2, topic:"Probability",
+    stage1:{ prompt:"If 17 balls are removed from a bag of 18 balls, how many balls remain?",
+      type:"fill", answer:"1", acceptedAnswers:["1"],
+      hint:"18 − 17 = <strong>1 ball</strong> remains. P(brown removed) = 17/18." },
+    stage2:{ text:"A bag has 18 balls (2 green, 5 black, 8 blue, 1 brown, 1 red, 1 white). If 17 are removed at random, what is the probability the brown ball was removed?",
+      type:"multiple", options:["1/9","1/6","16/17","17/18"], answer:3,
+      explanation:"P(brown removed) = P(brown is NOT the one left) = <strong>17/18</strong>." }
+  },
+  // ── Q35 ─────────────────────────────────────────────────────────────────
+  { id:35, section:2, topic:"Statistics",
+    stage1:{ prompt:"For five consecutive numbers, the average equals the middle number. If the average is 38, what is the middle number?",
+      type:"multiple", options:["36","37","38","39"], answer:2,
+      hint:"The middle value IS the average = <strong>38</strong>. Sequence: 36, 37, 38, 39, 40." },
+    stage2:{ text:"The average of five consecutive numbers is 38. What is the smallest number?",
+      type:"multiple", options:["38","36","34","12"], answer:1,
+      explanation:"Middle = 38, so sequence = 36, 37, 38, 39, 40. Smallest = <strong>36</strong>." }
+  },
+  // ── Q36 ─────────────────────────────────────────────────────────────────
+  { id:36, section:2, topic:"Area",
+    stage1:{ prompt:"What is the area of the floor? (6 cm × 24 cm)",
+      type:"fill", answer:"144", acceptedAnswers:["144","144 cm2","144 cm²"],
+      hint:"Area = 6 × 24 = <strong>144 cm²</strong>." },
+    stage2:{ text:"How many tiles of 8 cm² are needed to cover a floor of 6 cm by 24 cm?",
+      type:"multiple", options:["6","12","18","24"], answer:2,
+      explanation:"Floor area = 144 cm². Tiles = 144 ÷ 8 = <strong>18</strong>." }
+  },
+  // ── Q37 ─────────────────────────────────────────────────────────────────
+  { id:37, section:2, topic:"Measurement & Units",
+    stage1:{ prompt:"A rope weighs 600 g/m. What is the weight in grams for 12.2 meters?",
+      type:"fill", answer:"7320", acceptedAnswers:["7320","7,320"],
+      hint:"600 g/m × 12.2 m = <strong>7,320 grams</strong>. Divide by 1000 to get kg." },
+    stage2:{ text:"A rope weighs 600 grams per meter. What is the weight in kilograms of 12.2 meters? (1 kg = 1000 g)",
+      type:"multiple", options:["0.0732","0.732","7.32","7,320"], answer:2,
+      explanation:"600 × 12.2 = 7,320 g = <strong>7.32 kg</strong>." }
+  },
+  // ── Q38 ─────────────────────────────────────────────────────────────────
+  { id:38, section:2, topic:"Percent",
+    stage1:{ prompt:"A solution is 4% alcohol. The equation '4% of solution = 24 ml' is written as:",
+      type:"multiple", options:["4 × solution = 24","0.04 × solution = 24","solution = 24 × 4","0.4 × solution = 24"], answer:1,
+      hint:"4% = 0.04. So: 0.04 × solution = 24. Solve: solution = 24 ÷ 0.04 = 600 ml." },
+    stage2:{ text:"A chemical solution contains 4% alcohol. If there is 24 ml of alcohol, what is the total volume of the solution?",
+      type:"multiple", options:["240 ml","480 ml","600 ml","1200 ml"], answer:2,
+      explanation:"0.04 × solution = 24 → solution = 24 ÷ 0.04 = <strong>600 ml</strong>." }
+  },
+  // ── Q39 ─────────────────────────────────────────────────────────────────
+  { id:39, section:2, topic:"Statistics",
+    stage1:{ prompt:"What is the total weight of 18 girls whose average weight is 60 kg?",
+      type:"fill", answer:"1080", acceptedAnswers:["1080","1080 kg"],
+      hint:"Total = 18 × 60 = <strong>1,080 kg</strong>." },
+    stage2:{ text:"The average weight of 18 girls is 60 kg and 32 boys is 62 kg. What is the average weight of all 50 students?",
+      type:"multiple", options:["60","61.28","61.68","62.90"], answer:1,
+      explanation:"Total = 18×60 + 32×62 = 1080+1984 = 3064. Average = 3064 ÷ 50 = <strong>61.28 kg</strong>." }
+  },
+  // ── Q40 ─────────────────────────────────────────────────────────────────
+  { id:40, section:2, topic:"Percent",
+    stage1:{ prompt:"If a laptop price decreased by 10%, what percentage of the original price does the sale price represent?",
+      type:"multiple", options:["80%","85%","90%","95%"], answer:2,
+      hint:"Sale price = 100% − 10% = <strong>90%</strong> of original. So: 0.90 × original = $360." },
+    stage2:{ text:"The price of a laptop is decreased by 10% to $360. What is its original price?",
+      type:"multiple", options:["$320","$380","$400","$450"], answer:2,
+      explanation:"0.90 × original = 360 → original = 360 ÷ 0.90 = <strong>$400</strong>." }
+  },
+  // ── Q41 ─────────────────────────────────────────────────────────────────
+  { id:41, section:2, topic:"Statistics",
+    stage1:{ prompt:"Arrange in ascending order: 4, 9, 13, 8, 15, 18, 5",
+      type:"multiple", options:["4, 5, 8, 9, 13, 15, 18","4, 5, 9, 8, 13, 15, 18","5, 4, 8, 9, 13, 15, 18","4, 8, 5, 9, 13, 15, 18"], answer:0,
+      hint:"Ordered: <strong>4, 5, 8, 9, 13, 15, 18</strong>. Median = the 4th value." },
+    stage2:{ text:"What is the median of these numbers? 4, 9, 13, 8, 15, 18, 5",
+      type:"multiple", options:["8","9","13","15"], answer:1,
+      explanation:"Ordered: 4, 5, 8, <strong>9</strong>, 13, 15, 18. Middle (4th) value = <strong>9</strong>." }
+  },
+  // ── Q42 ─────────────────────────────────────────────────────────────────
+  { id:42, section:2, topic:"Surface Area",
+    stage1:{ prompt:"What is the formula for the surface area of a cylinder with radius r and height h?",
+      type:"multiple", options:["SA = πr²h","SA = 2πrh","SA = 2πr(r + h)","SA = πr² + 2h"], answer:2,
+      hint:"SA = 2πr² + 2πrh = <strong>2πr(r+h)</strong>. Two circular ends plus the curved side." },
+    stage2:{ text:"A cylinder has radius 8 in and height 12 in. What is the surface area? (π = 3.14)",
+      type:"fill", answer:"1004.8", acceptedAnswers:["1004.8","1004.80","1005"],
+      explanation:"SA = 2 × 3.14 × 8 × (8+12) = 2 × 3.14 × 8 × 20 = <strong>1004.8 sq in</strong>." }
+  },
+  // ── Q43 ─────────────────────────────────────────────────────────────────
+  { id:43, section:2, topic:"Statistics",
+    stage1:{ prompt:"If the average of four numbers is 18, what is their total sum?",
+      type:"multiple", options:["18","36","54","72"], answer:3,
+      hint:"Sum = Average × Count = 18 × 4 = <strong>72</strong>. Then: 13 + 15 + 20 + x = 72." },
+    stage2:{ text:"The average of 13, 15, 20, and x is 18. What is the value of x?",
+      type:"fill", answer:"24", acceptedAnswers:["24"],
+      explanation:"13+15+20+x = 72 → 48+x = 72 → x = <strong>24</strong>." }
+  },
+  // ── Q44 ─────────────────────────────────────────────────────────────────
+  { id:44, section:2, topic:"Percent",
+    stage1:{ prompt:"After a 25% discount, what percentage of the original price do you actually pay?",
+      type:"multiple", options:["25%","50%","75%","80%"], answer:2,
+      hint:"You pay 100% − 25% = <strong>75%</strong> of the original. So: 0.75 × original = $420." },
+    stage2:{ text:"The price of a sofa is decreased by 25% to $420. What was its original price?",
+      type:"multiple", options:["$480","$520","$560","$600"], answer:2,
+      explanation:"0.75 × original = 420 → original = 420 ÷ 0.75 = <strong>$560</strong>." }
+  },
+  // ── Q45 ─────────────────────────────────────────────────────────────────
+  { id:45, section:2, topic:"Graphing Inequalities",
+    stage1:{ prompt:"For the inequality y ≤ x + 4, which region do you shade?",
+      type:"multiple", options:["Above the line y = x + 4","Below (or on) the line y = x + 4","To the right of the line","To the left of the line"], answer:1,
+      hint:"y ≤ means 'less than or equal to', so shade <strong>below</strong> the line. Same applies to 2x + y ≤ −4." },
+    stage2:{ text:"Which graph shows the solution to this system?<br><br>y ≤ x + 4<br>2x + y ≤ −4",
+      type:"multiple", options:["Graph A: Shaded region below both lines (lower-left, lines cross near (−4, −4))","Graph B: Shaded region above both lines","Graph C: Shaded region only below y = x + 4","Graph D: Shaded region only below 2x + y = −4"], answer:0,
+      explanation:"Both use ≤, so shade below each line. Solution is the overlap: lower-left region where lines cross near (−4, −4). Answer: <strong>Graph A</strong>." }
+  },
+  // ── Q46 ─────────────────────────────────────────────────────────────────
+  { id:46, section:2, topic:"Simple Interest",
+    stage1:{ prompt:"Using I = Prt, if P = $8,000 and r = 4.5% = 0.045, what is P × r (per year)?",
+      type:"fill", answer:"360", acceptedAnswers:["360","360.00","$360"],
+      hint:"P × r = $8000 × 0.045 = <strong>$360</strong> per year. Then multiply by t = 5 years." },
+    stage2:{ text:"A bank offers 4.5% simple interest. If you deposit $8,000, how much interest will you earn in 5 years?",
+      type:"multiple", options:["$360","$720","$1800","$3600"], answer:2,
+      explanation:"I = Prt = 8000 × 0.045 × 5 = 360 × 5 = <strong>$1,800</strong>." }
+  }
+];
+
+// =============================================================================
+// STATE
+// =============================================================================
+let state = {
+  studentName: '',
+  studentEmail: '',
+  currentQuestion: 0,
+  stageProgress: new Array(46).fill(0),  // 0=stage1 pending, 1=stage1 done, 2=stage2 done
+  stage1Answers: new Array(46).fill(null),
+  stage1Correct: new Array(46).fill(null),
+  answers: new Array(46).fill(null),     // stage2 answers (scored)
+  flagged: new Array(46).fill(false),
+  startTime: null, endTime: null,
+  timeRemaining: 115 * 60,
+  testCompleted: false,
+  timerInterval: null
+};
+
+// Configure your email below for score reports (uses FormSubmit.co, free):
+const SCORE_REPORT_EMAIL = 'johnmclaughlin48@gmail.com';
+
+// =============================================================================
+// INITIALIZATION
+// =============================================================================
+document.getElementById('registration-form').addEventListener('submit', function(e) {
+  e.preventDefault();
+  startTest();
+});
+
+function startTest() {
+  const name = document.getElementById('student-name').value.trim();
+  if (!name) { alert('Please enter your name to begin.'); return; }
+  state.studentName = name;
+  state.studentEmail = document.getElementById('student-email').value.trim();
+  state.startTime = new Date();
+  state.currentQuestion = 0;
+  showScreen('test-screen');
+  renderQuestion();
+  renderQuestionNav();
+  startTimer();
+  saveProgress();
+}
+
+function checkSavedProgress() {
+  const saved = localStorage.getItem('gedTestProgress_v2');
+  if (!saved) { alert('No saved progress found. Please start a new test.'); return; }
+  const data = JSON.parse(saved);
+  if (confirm('Found saved progress for ' + data.studentName + '. Resume this test?')) {
+    Object.assign(state, data);
+    state.startTime = new Date(state.startTime);
+    showScreen('test-screen');
+    renderQuestion();
+    renderQuestionNav();
+    startTimer();
+  }
+}
+
+// =============================================================================
+// TIMER
+// =============================================================================
+function startTimer() {
+  updateTimerDisplay();
+  state.timerInterval = setInterval(() => {
+    state.timeRemaining--;
+    updateTimerDisplay();
+    if (state.timeRemaining <= 0) {
+      clearInterval(state.timerInterval);
+      alert('Time is up! Submitting your test now.');
+      submitTest();
+    }
+    if (state.timeRemaining % 30 === 0) saveProgress();
+  }, 1000);
+}
+
+function updateTimerDisplay() {
+  const m = Math.floor(state.timeRemaining / 60);
+  const s = state.timeRemaining % 60;
+  const el = document.getElementById('timer');
+  el.textContent = m + ':' + String(s).padStart(2, '0');
+  el.classList.remove('warning', 'danger');
+  if (state.timeRemaining <= 300) el.classList.add('danger');
+  else if (state.timeRemaining <= 900) el.classList.add('warning');
+}
+
+// =============================================================================
+// RENDER QUESTION (two-stage)
+// =============================================================================
+function renderQuestion() {
+  const qi = state.currentQuestion;
+  const q = questions[qi];
+  const sp = state.stageProgress[qi];
+
+  document.getElementById('current-q').textContent = qi + 1;
+  const badge = document.getElementById('section-badge');
+  if (q.section === 1) { badge.textContent = 'No Calculator'; badge.className = 'section-badge no-calc'; }
+  else { badge.textContent = 'Calculator Allowed'; badge.className = 'section-badge calc'; }
+  document.getElementById('flag-btn').classList.toggle('flagged', state.flagged[qi]);
+  document.getElementById('next-btn').textContent = qi === questions.length - 1 ? 'Finish ✓' : 'Next →';
+  document.getElementById('prev-btn').disabled = qi === 0;
+
+  // Progress bar
+  const answered = state.answers.filter(a => a !== null && a !== '').length;
+  const pct = (answered / 46 * 100).toFixed(0);
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('progress-label').textContent = answered + ' of 46 main questions answered';
+
+  let html = `
+    <div class="question-meta">
+      <span class="question-number">Question ${q.id} of 46</span>
+      <span class="question-topic">${q.topic}</span>
+    </div>
+  `;
+
+  // ── STAGE 1 ──
+  const s1done = sp >= 1;
+  const s1cls = s1done ? 'completed' : '';
+  const badgeCls = s1done ? 'done' : 's1';
+  const titleCls = s1done ? 'locked' : 's1';
+  html += `<div class="stage-panel stage1-panel ${s1cls}" id="stage1-panel">
+    <div class="stage-label">
+      <div class="stage-badge ${badgeCls}">${s1done ? '✓' : '1'}</div>
+      <div class="stage-title ${titleCls}">STAGE 1 — Foundation Step</div>
+    </div>
+    <div class="q-text">${q.stage1.prompt}</div>
+  `;
+
+  if (!s1done) {
+    // interactive
+    html += renderAnswerInput('s1', q.stage1, state.stage1Answers[qi]);
+    html += `<div class="stage1-controls">
+      <button class="btn btn-success" onclick="checkStage1()">Check Answer</button>
+    </div>`;
+    html += `<div id="s1-feedback" class="hidden"></div>`;
+    html += `<div id="s1-continue" class="hidden" style="margin-top:12px;">
+      <button class="btn" onclick="advanceToStage2()">Continue to Main Question →</button>
+    </div>`;
+  } else {
+    // show result
+    const s1correct = state.stage1Correct[qi];
+    const s1ans = state.stage1Answers[qi];
+    let s1display = '';
+    if (q.stage1.type === 'multiple') {
+      s1display = s1ans !== null ? q.stage1.options[s1ans] : '(not answered)';
+    } else {
+      s1display = s1ans !== null ? s1ans : '(not answered)';
+    }
+    html += `<div class="stage-feedback ${s1correct ? 'correct' : 'incorrect'}">
+      <span class="feedback-icon">${s1correct ? '✓' : '✗'}</span>
+      <strong>Your answer:</strong> ${s1display} ${s1correct ? '— Correct!' : '— Incorrect'}
+      <br><em>${q.stage1.hint}</em>
+    </div>`;
+  }
+  html += `</div>`;
+
+  // ── STAGE 2 ──
+  const s2locked = sp < 1;
+  const s2cls = s2locked ? 'locked' : '';
+  const s2badgeCls = sp >= 2 ? 'done' : (s2locked ? 'locked' : 's2');
+  const s2titleCls = s2locked ? 'locked' : 's2';
+  html += `<div class="stage-separator">▼</div>
+    <div class="stage-panel stage2-panel ${s2cls}" id="stage2-panel">
+    <div class="stage-label">
+      <div class="stage-badge ${s2badgeCls}">${sp >= 2 ? '✓' : '2'}</div>
+      <div class="stage-title ${s2titleCls}">STAGE 2 — Main Question ${s2locked ? '(Complete Stage 1 first)' : '— Scored'}</div>
+    </div>
+    <div class="q-text">${q.stage2.text}</div>
+  `;
+
+  if (!s2locked) {
+    html += renderAnswerInput('s2', q.stage2, state.answers[qi]);
+  }
+
+  html += `</div>`;
+
+  document.getElementById('question-container').innerHTML = html;
+  renderMath(document.getElementById('question-container'));
+}
+
+function renderAnswerInput(stage, qdata, currentAnswer) {
+  const letters = ['A','B','C','D'];
+  let html = '';
+  if (qdata.type === 'multiple') {
+    html += '<div class="options">';
+    qdata.options.forEach((opt, i) => {
+      const sel = currentAnswer === i ? 'selected' : '';
+      html += `<label class="option ${sel}" onclick="${stage === 's1' ? 'selectS1Option' : 'selectS2Option'}(${i})">
+        <input type="radio" name="${stage}-answer" value="${i}">
+        <span class="option-letter">${letters[i]}</span>
+        <span class="option-text">${opt}</span>
+      </label>`;
+    });
+    html += '</div>';
+  } else {
+    const val = currentAnswer || '';
+    html += `<div class="fill-blank">
+      <input type="text" id="${stage}-fill" placeholder="Enter your answer" value="${val}"
+        ${stage === 's1' ? 'onchange="saveS1Fill(this.value)" onkeyup="saveS1Fill(this.value)"'
+                         : 'onchange="saveS2Fill(this.value)" onkeyup="saveS2Fill(this.value)"'}>
+    </div>`;
+  }
+  return html;
+}
+
+// =============================================================================
+// STAGE 1 INTERACTIONS
+// =============================================================================
+function selectS1Option(index) {
+  state.stage1Answers[state.currentQuestion] = index;
+  document.querySelectorAll('#stage1-panel .option').forEach((el, i) => {
+    el.classList.toggle('selected', i === index);
+  });
+}
+
+function saveS1Fill(val) {
+  state.stage1Answers[state.currentQuestion] = val.trim();
+}
+
+function checkStage1() {
+  const qi = state.currentQuestion;
+  const q = questions[qi];
+  const s1 = q.stage1;
+  const userAns = state.stage1Answers[qi];
+
+  let isCorrect = false;
+  if (s1.type === 'multiple') {
+    isCorrect = userAns === s1.answer;
+  } else {
+    const norm = String(userAns || '').trim().toLowerCase();
+    isCorrect = (s1.acceptedAnswers || [s1.answer]).some(a => a.toLowerCase() === norm);
+  }
+  state.stage1Correct[qi] = isCorrect;
+
+  const fbEl = document.getElementById('s1-feedback');
+  const contEl = document.getElementById('s1-continue');
+  if (!fbEl) return;
+  fbEl.className = 'stage-feedback ' + (isCorrect ? 'correct' : 'hint-only');
+  let ansDisplay = '';
+  if (s1.type === 'multiple') {
+    ansDisplay = userAns !== null ? s1.options[userAns] : '(none selected)';
+  } else {
+    ansDisplay = userAns || '(blank)';
+  }
+  fbEl.innerHTML = `<span class="feedback-icon">${isCorrect ? '✓' : '💡'}</span>
+    <strong>${isCorrect ? 'Correct!' : 'Hint:'}</strong> ${s1.hint}`;
+  fbEl.classList.remove('hidden');
+  contEl.classList.remove('hidden');
+
+  // Disable stage1 options after check
+  document.querySelectorAll('#stage1-panel .option').forEach(el => {
+    el.style.pointerEvents = 'none';
+  });
+  const fillEl = document.getElementById('s1-fill');
+  if (fillEl) fillEl.disabled = true;
+  const checkBtn = document.querySelector('.btn-success');
+  if (checkBtn) checkBtn.disabled = true;
+  saveProgress();
+}
+
+function advanceToStage2() {
+  state.stageProgress[state.currentQuestion] = 1;
+  renderQuestion();
+  renderQuestionNav();
+  saveProgress();
+  // scroll to stage2
+  setTimeout(() => {
+    const s2 = document.getElementById('stage2-panel');
+    if (s2) s2.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 100);
+}
+
+// =============================================================================
+// STAGE 2 INTERACTIONS
+// =============================================================================
+function selectS2Option(index) {
+  state.answers[state.currentQuestion] = index;
+  state.stageProgress[state.currentQuestion] = 2;
+  document.querySelectorAll('#stage2-panel .option').forEach((el, i) => {
+    el.classList.toggle('selected', i === index);
+  });
+  renderQuestionNav();
+  saveProgress();
+}
+
+function saveS2Fill(val) {
+  state.answers[state.currentQuestion] = val.trim();
+  state.stageProgress[state.currentQuestion] = val.trim() ? 2 : 1;
+  renderQuestionNav();
+  saveProgress();
+}
+
+// =============================================================================
+// NAVIGATION
+// =============================================================================
+function renderQuestionNav() {
+  const nav = document.getElementById('question-nav');
+  let html = '<div class="nav-section-divider">Part 1: No Calculator (1–5)</div>';
+  questions.forEach((q, i) => {
+    if (i === 5) html += '<div class="nav-section-divider">Part 2: Calculator Allowed (6–46)</div>';
+    let cls = 'nav-dot';
+    if (i === state.currentQuestion) cls += ' current';
+    else if (state.answers[i] !== null && state.answers[i] !== '') cls += ' answered';
+    else if (state.stageProgress[i] >= 1) cls += ' partial';
+    if (state.flagged[i]) cls += ' flagged';
+    html += `<button class="${cls}" onclick="goToQuestion(${i})" title="Q${i+1}: ${q.topic}">${i+1}</button>`;
+  });
+  nav.innerHTML = html;
+}
+
+function goToQuestion(i) { state.currentQuestion = i; renderQuestion(); renderQuestionNav(); }
+function prevQuestion() { if (state.currentQuestion > 0) { state.currentQuestion--; renderQuestion(); renderQuestionNav(); } }
+function nextQuestion() {
+  if (state.currentQuestion < questions.length - 1) { state.currentQuestion++; renderQuestion(); renderQuestionNav(); }
+}
+function toggleFlag() {
+  state.flagged[state.currentQuestion] = !state.flagged[state.currentQuestion];
+  renderQuestion(); renderQuestionNav();
+}
+
+// =============================================================================
+// SUBMIT & RESULTS
+// =============================================================================
+function confirmSubmit() {
+  const unanswered = state.answers.filter(a => a === null || a === '').length;
+  const flagged = state.flagged.filter(f => f).length;
+  let msg = unanswered > 0 ? `You have ${unanswered} unanswered Stage 2 question(s). ` : '';
+  if (flagged > 0) msg += `You have ${flagged} flagged question(s). `;
+  msg += 'Submit the test?';
+  document.getElementById('submit-warning').textContent = msg;
+  openModal('submit-modal');
+}
+
+function submitTest() {
+  closeModal('submit-modal');
+  clearInterval(state.timerInterval);
+  state.endTime = new Date();
+  state.testCompleted = true;
+  const results = calculateResults();
+  displayResults(results);
+  sendScoreReport(results);
+  localStorage.removeItem('gedTestProgress_v2');
+  showScreen('results-screen');
+}
+
+function calculateResults() {
+  let s2correct = 0, s1correct = 0;
+  const topicScores = {};
+  const questionResults = [];
+
+  questions.forEach((q, i) => {
+    // Stage 2
+    const ua = state.answers[i];
+    let s2ok = false;
+    if (q.stage2.type === 'multiple') { s2ok = ua === q.stage2.answer; }
+    else {
+      const norm = String(ua||'').trim().toLowerCase();
+      s2ok = (q.stage2.acceptedAnswers||[q.stage2.answer]).some(a => a.toLowerCase() === norm);
+    }
+    if (s2ok) s2correct++;
+
+    // Stage 1
+    if (state.stage1Correct[i]) s1correct++;
+
+    if (!topicScores[q.topic]) topicScores[q.topic] = { correct:0, total:0 };
+    topicScores[q.topic].total++;
+    if (s2ok) topicScores[q.topic].correct++;
+
+    questionResults.push({
+      questionId: q.id, topic: q.topic,
+      s1Answer: state.stage1Answers[i], s1Correct: state.stage1Correct[i],
+      s2Answer: ua, s2Correct: s2ok,
+      s2CorrectAnswer: q.stage2.type==='multiple' ? q.stage2.options[q.stage2.answer] : q.stage2.answer,
+      explanation: q.stage2.explanation
+    });
+  });
+
+  const timeTaken = Math.round((state.endTime - state.startTime) / 1000);
+  return {
+    studentName: state.studentName, studentEmail: state.studentEmail,
+    score: s2correct, s1score: s1correct, total: 46,
+    percentage: Math.round(s2correct / 46 * 100),
+    topicScores, questionResults, timeTaken, date: new Date().toISOString()
+  };
+}
+
+function displayResults(r) {
+  const pct = r.percentage;
+  document.getElementById('score-circle').style.setProperty('--score-pct', pct + '%');
+  document.getElementById('score-number').textContent = r.score;
+  const m = Math.floor(r.timeTaken/60), s = r.timeTaken % 60;
+  document.getElementById('time-taken').textContent = m + ':' + String(s).padStart(2,'0');
+  document.getElementById('s1-score').textContent = r.s1score + '/46';
+  document.getElementById('s2-score').textContent = r.score + '/46';
+
+  const msgEl = document.getElementById('score-message');
+  if (pct >= 90) { msgEl.textContent = 'Excellent! You are ready for the GED!'; msgEl.className = 'score-message excellent'; }
+  else if (pct >= 75) { msgEl.textContent = 'Good job! Minor review recommended.'; msgEl.className = 'score-message good'; }
+  else if (pct >= 65) { msgEl.textContent = 'Passing range! Keep practicing to improve.'; msgEl.className = 'score-message good'; }
+  else if (pct >= 50) { msgEl.textContent = 'Close! Additional practice recommended.'; msgEl.className = 'score-message fair'; }
+  else { msgEl.textContent = 'Keep practicing — you can do this!'; msgEl.className = 'score-message needs-work'; }
+
+  const bd = document.getElementById('topic-breakdown');
+  let html = '<h3>Performance by Topic</h3>';
+  Object.entries(r.topicScores)
+    .sort((a,b) => (a[1].correct/a[1].total) - (b[1].correct/b[1].total))
+    .forEach(([topic, data]) => {
+      const p = Math.round(data.correct/data.total*100);
+      const cls = p >= 80 ? 'good' : p >= 60 ? 'fair' : 'poor';
+      html += `<div class="topic-item">
+        <span class="topic-name">${topic}</span>
+        <span class="topic-score ${cls}">${data.correct}/${data.total} (${p}%)</span>
+      </div>`;
+    });
+  bd.innerHTML = html;
+  window.testResults = r;
+}
+
+// =============================================================================
+// REVIEW MODE
+// =============================================================================
+function reviewAnswers() {
+  showScreen('review-screen');
+  const c = document.getElementById('review-container');
+  let html = '';
+  window.testResults.questionResults.forEach((res, i) => {
+    const q = questions[i];
+    html += `<div class="review-q">
+      <div class="question-meta">
+        <span class="question-number">Question ${q.id}</span>
+        <span class="question-topic">${q.topic}</span>
+      </div>
+
+      <p style="color:var(--accent-gold);font-weight:600;font-size:0.82rem;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:6px;">Stage 1 — Foundation</p>
+      <p style="margin-bottom:8px;color:var(--text-secondary);">${q.stage1.prompt}</p>
+      <div class="review-stage ${res.s1Correct ? 'correct' : (res.s1Answer !== null ? 'incorrect' : 'skipped')}">
+        <div class="review-label ${res.s1Correct ? 'correct' : (res.s1Answer !== null ? 'incorrect' : 'skipped')}">
+          ${res.s1Correct ? '✓ Correct' : (res.s1Answer !== null ? '✗ Incorrect' : '— Skipped')}
+        </div>
+        ${res.s1Answer !== null ? `<p>Your answer: <strong>${q.stage1.type==='multiple' ? q.stage1.options[res.s1Answer] : res.s1Answer}</strong></p>` : ''}
+        <p style="color:var(--text-muted);font-size:0.9rem;margin-top:4px;">${q.stage1.hint}</p>
+      </div>
+
+      <p style="color:var(--accent-blue);font-weight:600;font-size:0.82rem;text-transform:uppercase;letter-spacing:0.05em;margin:14px 0 6px 0;">Stage 2 — Main Question (Scored)</p>
+      <p style="margin-bottom:8px;">${q.stage2.text}</p>
+      <div class="review-stage ${res.s2Correct ? 'correct' : (res.s2Answer !== null && res.s2Answer !== '' ? 'incorrect' : 'skipped')}">
+        <div class="review-label ${res.s2Correct ? 'correct' : (res.s2Answer !== null && res.s2Answer !== '' ? 'incorrect' : 'skipped')}">
+          ${res.s2Correct ? '✓ Correct' : (res.s2Answer !== null && res.s2Answer !== '' ? '✗ Incorrect' : '— Not answered')}
+        </div>
+        ${res.s2Answer !== null && res.s2Answer !== '' ? `<p>Your answer: <strong>${q.stage2.type==='multiple' ? q.stage2.options[res.s2Answer] : res.s2Answer}</strong></p>` : ''}
+        ${!res.s2Correct ? `<p>Correct answer: <strong>${res.s2CorrectAnswer}</strong></p>` : ''}
+      </div>
+      <div class="explanation"><strong>Explanation:</strong> ${res.explanation}</div>
+    </div>`;
+  });
+  c.innerHTML = html;
+  renderMath(c);
+}
+
+function retakeTest() {
+  const name = state.studentName, email = state.studentEmail;
+  state = {
+    studentName: name, studentEmail: email, currentQuestion: 0,
+    stageProgress: new Array(46).fill(0), stage1Answers: new Array(46).fill(null),
+    stage1Correct: new Array(46).fill(null), answers: new Array(46).fill(null),
+    flagged: new Array(46).fill(false), startTime: null, endTime: null,
+    timeRemaining: 115*60, testCompleted: false, timerInterval: null
+  };
+  document.getElementById('student-name').value = name;
+  document.getElementById('student-email').value = email;
+  showScreen('welcome-screen');
+}
+
+// =============================================================================
+// PERSISTENCE
+// =============================================================================
+function saveProgress() {
+  localStorage.setItem('gedTestProgress_v2', JSON.stringify({
+    studentName: state.studentName, studentEmail: state.studentEmail,
+    currentQuestion: state.currentQuestion, stageProgress: state.stageProgress,
+    stage1Answers: state.stage1Answers, stage1Correct: state.stage1Correct,
+    answers: state.answers, flagged: state.flagged,
+    startTime: state.startTime, timeRemaining: state.timeRemaining
+  }));
+}
+
+async function sendScoreReport(r) {
+  try {
+    const form = document.createElement('form');
+    form.method = 'POST';
+    form.action = 'https://formsubmit.co/' + SCORE_REPORT_EMAIL;
+    form.style.display = 'none';
+    let topicText = '';
+    Object.entries(r.topicScores).forEach(([t, d]) => { topicText += t + ': ' + d.correct + '/' + d.total + '\n'; });
+    const fields = {
+      '_subject': 'GED Test: ' + r.studentName + ' — ' + r.percentage + '%',
+      'Name': r.studentName, 'Email': r.studentEmail || 'N/A',
+      'Score': r.score + '/46 (' + r.percentage + '%)',
+      'Stage 1': r.s1score + '/46',
+      'Time': Math.floor(r.timeTaken/60) + ':' + String(r.timeTaken%60).padStart(2,'0'),
+      'Date': new Date().toLocaleString(),
+      'Topics': topicText, '_template': 'table', '_captcha': 'false'
+    };
+    Object.entries(fields).forEach(([k,v]) => {
+      const inp = document.createElement('input');
+      inp.type = 'hidden'; inp.name = k; inp.value = v;
+      form.appendChild(inp);
+    });
+    document.body.appendChild(form);
+    await fetch(form.action, { method:'POST', body: new FormData(form), mode:'no-cors' });
+    document.body.removeChild(form);
+  } catch(e) { console.log('Score report attempted.'); }
+}
+
+// =============================================================================
+// UTILITY
+// =============================================================================
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+function openModal(id) { document.getElementById(id).classList.add('active'); }
+function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+
+function renderMath(el) {
+  if (window.renderMathInElement) {
+    renderMathInElement(el, {
+      delimiters: [
+        { left: '$$', right: '$$', display: true },
+        { left: '$', right: '$', display: false }
+      ],
+      throwOnError: false
+    });
+  }
+}
+function renderMathInDocument() {
+  document.querySelectorAll('.katex-pending').forEach(el => renderMath(el));
+}
+</script>
+</body>
+</html>
