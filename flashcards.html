@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GED Math Flashcards - Plainfield Public Library</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            color: #ffffff;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Navigation Bar */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(26, 26, 46, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 60px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #e94560 0%, #f39c12 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            background: linear-gradient(135deg, #e94560 0%, #f39c12 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 6px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: #ffffff;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #e94560 0%, #f39c12 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            color: #b0b0b0;
+        }
+
+        /* Stats Display */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-box {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(233, 69, 96, 0.3);
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .stat-label {
+            color: #b0b0b0;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #e94560 0%, #f39c12 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Topic Selector */
+        .topic-selector {
+            margin-bottom: 40px;
+        }
+
+        .topic-title {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: #e94560;
+            font-weight: 600;
+        }
+
+        .topic-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+        }
+
+        .topic-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(233, 69, 96, 0.3);
+            color: #ffffff;
+            padding: 12px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .topic-btn:hover {
+            border-color: #e94560;
+            background: rgba(233, 69, 96, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .topic-btn.active {
+            background: linear-gradient(135deg, #e94560 0%, #f39c12 100%);
+            border-color: transparent;
+            color: white;
+        }
+
+        /* Study Mode Selector */
+        .study-mode {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .mode-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(233, 69, 96, 0.3);
+            color: #ffffff;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .mode-btn:hover {
+            border-color: #e94560;
+            background: rgba(233, 69, 96, 0.1);
+        }
+
+        .mode-btn.active {
+            background: linear-gradient(135deg, #e94560 0%, #f39c12 100%);
+            border-color: transparent;
+        }
+
+        /* Flashcard Container */
+        .flashcard-container {
+            perspective: 1000px;
+            margin: 40px auto;
+            max-width: 700px;
+            min-height: 400px;
+        }
+
+        .flashcard {
+            width: 100%;
+            height: 400px;
+            cursor: pointer;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.6s;
+        }
+
+        .flashcard.flipped {
+            transform: rotateY(180deg);
+        }
+
+        .flashcard-front,
+        .flashcard-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            padding: 40px;
+            text-align: center;
+            backface-visibility: hidden;
+            font-size: 1.3rem;
+            line-height: 1.8;
+        }
+
+        .flashcard-front {
+            background: linear-gradient(135deg, rgba(233, 69, 96, 0.2) 0%, rgba(243, 156, 18, 0.2) 100%);
+            border: 2px solid #e94560;
+            color: #ffffff;
+        }
+
+        .flashcard-back {
+            background: linear-gradient(135deg, rgba(76, 175, 80, 0.2) 0%, rgba(76, 175, 80, 0.15) 100%);
+            border: 2px solid #4caf50;
+            color: #ffffff;
+            transform: rotateY(180deg);
+            font-size: 1.1rem;
+        }
+
+        .card-label {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 0.85rem;
+            color: #b0b0b0;
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        /* Card Controls */
+        .card-controls {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .control-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(233, 69, 96, 0.3);
+            color: #ffffff;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .control-btn:hover {
+            border-color: #e94560;
+            background: rgba(233, 69, 96, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .btn-got-it {
+            border-color: #4caf50;
+            color: #4caf50;
+        }
+
+        .btn-got-it:hover {
+            background: rgba(76, 175, 80, 0.1);
+        }
+
+        .btn-review {
+            border-color: #ff6b6b;
+            color: #ff6b6b;
+        }
+
+        .btn-review:hover {
+            background: rgba(255, 107, 107, 0.1);
+        }
+
+        /* Navigation Buttons */
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(233, 69, 96, 0.3);
+            color: #ffffff;
+            padding: 12px 30px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .nav-btn:hover:not(:disabled) {
+            border-color: #e94560;
+            background: rgba(233, 69, 96, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .card-counter {
+            font-size: 1.1rem;
+            color: #b0b0b0;
+            min-width: 150px;
+            text-align: center;
+        }
+
+        /* Progress Bar */
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #e94560 0%, #f39c12 100%);
+            transition: width 0.3s ease;
+        }
+
+        /* Keyboard Shortcuts Info */
+        .shortcuts {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(233, 69, 96, 0.2);
+            border-radius: 6px;
+            padding: 20px;
+            margin: 30px 0;
+            font-size: 0.9rem;
+            color: #b0b0b0;
+        }
+
+        .shortcuts h3 {
+            color: #e94560;
+            margin-bottom: 12px;
+            font-size: 1rem;
+        }
+
+        .shortcut-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+        }
+
+        .shortcut-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .shortcut-key {
+            background: rgba(233, 69, 96, 0.2);
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-family: monospace;
+            color: #e94560;
+            font-weight: 600;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #b0b0b0;
+        }
+
+        .empty-state h2 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: #e94560;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-links.active {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 60px;
+                left: 0;
+                right: 0;
+                background: rgba(26, 26, 46, 0.98);
+                gap: 15px;
+                padding: 20px;
+                border-radius: 0 0 8px 8px;
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            }
+
+            .header h1 {
+                font-size: 1.8rem;
+            }
+
+            .flashcard {
+                height: 350px;
+            }
+
+            .flashcard-front,
+            .flashcard-back {
+                padding: 30px 20px;
+                font-size: 1.1rem;
+            }
+
+            .topic-buttons {
+                grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            }
+
+            .nav-buttons {
+                flex-direction: column-reverse;
+                width: 100%;
+            }
+
+            .nav-btn {
+                width: 100%;
+            }
+
+            .card-counter {
+                width: 100%;
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 20px 15px;
+            }
+
+            .header h1 {
+                font-size: 1.5rem;
+            }
+
+            .header p {
+                font-size: 1rem;
+            }
+
+            .flashcard {
+                height: 300px;
+            }
+
+            .flashcard-front,
+            .flashcard-back {
+                padding: 20px 15px;
+                font-size: 1rem;
+            }
+
+            .topic-buttons {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .card-controls {
+                gap: 10px;
+            }
+
+            .control-btn {
+                padding: 10px 16px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="logo" style="text-decoration:none;color:inherit">GED Math Practice</a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="practice-test.html">Practice Test</a></li>
+                <li><a href="word-problems.html">Word Problems</a></li>
+                <li><a href="flashcards.html" class="active">Flashcards</a></li>
+                <li><a href="calculator.html">Calculator Guide</a></li>
+                <li><a href="formulas.html">Formula Sheet</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="header">
+            <h1>GED Math Flashcards</h1>
+            <p>Master core math concepts with interactive study cards</p>
+        </div>
+
+        <!-- Stats Display -->
+        <div class="stats">
+            <div class="stat-box">
+                <div class="stat-label">Total Cards</div>
+                <div class="stat-value" id="totalCards">0</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-label">Known</div>
+                <div class="stat-value" id="knownCards">0</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-label">Needs Review</div>
+                <div class="stat-value" id="reviewCards">0</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-label">Progress</div>
+                <div class="stat-value" id="progressPercent">0%</div>
+            </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill" style="width: 0%;"></div>
+        </div>
+
+        <!-- Topic Selector -->
+        <div class="topic-selector">
+            <div class="topic-title">Select Topic</div>
+            <div class="topic-buttons" id="topicButtons"></div>
+        </div>
+
+        <!-- Study Mode -->
+        <div style="text-align: center; margin-bottom: 30px;">
+            <div class="topic-title">Study Mode</div>
+            <div class="study-mode">
+                <button class="mode-btn active" data-mode="all">All Cards</button>
+                <button class="mode-btn" data-mode="review">Review Only</button>
+                <button class="mode-btn" data-mode="shuffle">Shuffle</button>
+            </div>
+        </div>
+
+        <!-- Flashcard Display -->
+        <div class="flashcard-container">
+            <div class="flashcard" id="flashcard">
+                <div class="flashcard-front">
+                    <div class="card-label">Question</div>
+                    <div id="frontContent">Select a topic to begin</div>
+                </div>
+                <div class="flashcard-back">
+                    <div class="card-label">Answer</div>
+                    <div id="backContent">Click on cards to flip</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card Controls -->
+        <div class="card-controls">
+            <button class="control-btn btn-got-it" id="gotItBtn">✓ Got It</button>
+            <button class="control-btn btn-review" id="reviewBtn">✗ Review</button>
+        </div>
+
+        <!-- Navigation -->
+        <div class="nav-buttons">
+            <button class="nav-btn" id="prevBtn">← Previous</button>
+            <div class="card-counter">
+                <span id="currentCard">0</span> / <span id="totalCardsNav">0</span>
+            </div>
+            <button class="nav-btn" id="nextBtn">Next →</button>
+        </div>
+
+        <!-- Keyboard Shortcuts -->
+        <div class="shortcuts">
+            <h3>Keyboard Shortcuts</h3>
+            <div class="shortcut-list">
+                <div class="shortcut-item">
+                    <span class="shortcut-key">Space</span>
+                    <span>Flip card</span>
+                </div>
+                <div class="shortcut-item">
+                    <span class="shortcut-key">←</span>
+                    <span>Previous card</span>
+                </div>
+                <div class="shortcut-item">
+                    <span class="shortcut-key">→</span>
+                    <span>Next card</span>
+                </div>
+                <div class="shortcut-item">
+                    <span class="shortcut-key">G</span>
+                    <span>Mark as Got It</span>
+                </div>
+                <div class="shortcut-item">
+                    <span class="shortcut-key">R</span>
+                    <span>Mark for Review</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Flashcard Data
+        const flashcardsData = {
+            "Number Operations": [
+                {
+                    question: "What is the order of operations?",
+                    answer: "PEMDAS: Parentheses, Exponents, Multiplication/Division (left to right), Addition/Subtraction (left to right). Example: 2 + 3 × 4 = 2 + 12 = 14 (not 20)"
+                },
+                {
+                    question: "How do you convert a fraction to a decimal?",
+                    answer: "Divide the numerator by the denominator. Example: 3/4 = 3 ÷ 4 = 0.75"
+                },
+                {
+                    question: "How do you convert a decimal to a percent?",
+                    answer: "Multiply by 100 (or move decimal point 2 places right). Example: 0.45 = 45%"
+                },
+                {
+                    question: "What is the GCF (Greatest Common Factor)?",
+                    answer: "The largest number that divides evenly into two or more numbers. Example: GCF of 12 and 18 is 6"
+                },
+                {
+                    question: "What is the LCM (Least Common Multiple)?",
+                    answer: "The smallest number that is a multiple of two or more numbers. Example: LCM of 4 and 6 is 12"
+                },
+                {
+                    question: "How do you add fractions with different denominators?",
+                    answer: "Find a common denominator, convert each fraction, then add numerators. Example: 1/3 + 1/4 = 4/12 + 3/12 = 7/12"
+                },
+                {
+                    question: "What is an integer?",
+                    answer: "A whole number that can be positive, negative, or zero (no fractions or decimals). Example: ...-3, -2, -1, 0, 1, 2, 3..."
+                },
+                {
+                    question: "What happens when you multiply two negative numbers?",
+                    answer: "The result is positive. Example: (-3) × (-4) = 12"
+                }
+            ],
+            "Algebra Basics": [
+                {
+                    question: "What is a variable?",
+                    answer: "A letter or symbol that represents an unknown value. Example: In 2x + 5 = 11, x is the variable"
+                },
+                {
+                    question: "How do you solve for x in: x + 5 = 12?",
+                    answer: "Subtract 5 from both sides: x = 12 - 5 = 7. Example: Always do the same operation to both sides"
+                },
+                {
+                    question: "What is the distributive property?",
+                    answer: "a(b + c) = ab + ac. Example: 3(x + 4) = 3x + 12"
+                },
+                {
+                    question: "What is slope?",
+                    answer: "The rate of change; rise over run; (y2-y1)/(x2-x1). Example: A slope of 2 means: up 2 units for every 1 unit right"
+                },
+                {
+                    question: "What is the slope-intercept form of a line?",
+                    answer: "y = mx + b, where m is slope and b is y-intercept. Example: y = 2x + 3 has slope 2, crosses y-axis at 3"
+                },
+                {
+                    question: "What does it mean to 'combine like terms'?",
+                    answer: "Add or subtract terms that have the same variable and exponent. Example: 3x + 5x = 8x, but 3x + 5y stays as 3x + 5y"
+                },
+                {
+                    question: "How do you solve: 2x - 4 = 10?",
+                    answer: "Add 4 to both sides: 2x = 14. Divide both sides by 2: x = 7. Example: Check: 2(7) - 4 = 14 - 4 = 10"
+                },
+                {
+                    question: "What is a linear equation?",
+                    answer: "An equation whose graph is a straight line; highest power of variable is 1. Example: y = 3x + 2 is linear; y = x² is NOT linear"
+                }
+            ],
+            "Geometry": [
+                {
+                    question: "What is the formula for area of a rectangle?",
+                    answer: "Area = length × width. Example: A 5ft × 3ft rectangle has area = 15 sq ft"
+                },
+                {
+                    question: "What is the formula for area of a triangle?",
+                    answer: "Area = (1/2) × base × height. Example: Triangle with base 6 and height 4: A = (1/2)(6)(4) = 12"
+                },
+                {
+                    question: "What is the formula for area of a circle?",
+                    answer: "Area = πr² (pi times radius squared). Example: Circle with radius 3: A = π(3)² = 9π ≈ 28.27"
+                },
+                {
+                    question: "What is the formula for circumference of a circle?",
+                    answer: "C = 2πr or C = πd (d = diameter). Example: Circle with radius 5: C = 2π(5) = 10π ≈ 31.42"
+                },
+                {
+                    question: "What is the Pythagorean theorem?",
+                    answer: "a² + b² = c², where c is the hypotenuse of a right triangle. Example: If a=3, b=4, then c² = 9+16 = 25, so c = 5"
+                },
+                {
+                    question: "What is the sum of angles in a triangle?",
+                    answer: "180 degrees. Example: If two angles are 60° and 80°, the third is 180-60-80 = 40°"
+                },
+                {
+                    question: "What is the formula for volume of a rectangular prism (box)?",
+                    answer: "Volume = length × width × height. Example: Box 4×3×2: V = 24 cubic units"
+                },
+                {
+                    question: "What is perimeter?",
+                    answer: "The total distance around a shape (sum of all sides). Example: Rectangle 5×3: P = 5+3+5+3 = 16 units"
+                }
+            ],
+            "Word Problems": [
+                {
+                    question: "How do you find a percent of a number?",
+                    answer: "Convert percent to decimal, then multiply. Example: 25% of 80 = 0.25 × 80 = 20"
+                },
+                {
+                    question: "What is the percent change formula?",
+                    answer: "[(New - Original) / Original] × 100. Example: Price goes from $40 to $50: [(50-40)/40]×100 = 25% increase"
+                },
+                {
+                    question: "How do you find the mean (average)?",
+                    answer: "Add all values and divide by the count of values. Example: Mean of 4, 8, 10: (4+8+10)/3 = 22/3 ≈ 7.33"
+                },
+                {
+                    question: "What is the median?",
+                    answer: "The middle value when numbers are arranged in order. Example: Median of 2, 5, 8, 9, 12 is 8"
+                },
+                {
+                    question: "What is the mode?",
+                    answer: "The value that appears most frequently. Example: Mode of 3, 5, 5, 7, 5, 9 is 5"
+                },
+                {
+                    question: "Distance = Rate × Time. Find distance if speed is 60 mph for 2.5 hours.",
+                    answer: "D = R × T = 60 × 2.5 = 150 miles. Example: Always identify what you know and what you're solving for"
+                },
+                {
+                    question: "How do you set up a proportion?",
+                    answer: "Set two ratios equal: a/b = c/d, then cross-multiply to solve. Example: If 3 apples cost $2, how much for 12? 3/2 = 12/x → x = $8"
+                },
+                {
+                    question: "What is simple interest?",
+                    answer: "I = P × r × t (Principal × rate × time). Example: $1000 at 5% for 3 years: I = 1000 × 0.05 × 3 = $150"
+                }
+            ],
+            "Data & Probability": [
+                {
+                    question: "What is probability?",
+                    answer: "The chance of an event occurring: favorable outcomes / total possible outcomes. Example: Probability of rolling a 3 on a die: 1/6"
+                },
+                {
+                    question: "What is the probability of two independent events both occurring?",
+                    answer: "Multiply their individual probabilities. Example: Two coin flips both heads: (1/2) × (1/2) = 1/4"
+                },
+                {
+                    question: "How do you read a bar graph?",
+                    answer: "The height/length of each bar represents the value for that category. Example: Compare bars to find which category has highest/lowest value"
+                },
+                {
+                    question: "What is range in statistics?",
+                    answer: "The difference between the highest and lowest values. Example: Data: 3, 7, 12, 15, 22. Range = 22 - 3 = 19"
+                },
+                {
+                    question: "If probability of rain is 30%, what is probability of NO rain?",
+                    answer: "100% - 30% = 70% (complementary probability). Example: P(not A) = 1 - P(A)"
+                }
+            ],
+            "Exponents & Roots": [
+                {
+                    question: "What does x² mean?",
+                    answer: "x multiplied by itself: x × x. Example: 5² = 5 × 5 = 25"
+                },
+                {
+                    question: "What is a square root?",
+                    answer: "A number that, when multiplied by itself, gives the original number. Example: √25 = 5 because 5 × 5 = 25"
+                },
+                {
+                    question: "What is x⁰ (any number to the zero power)?",
+                    answer: "1 (any non-zero number raised to the 0 power equals 1). Example: 5⁰ = 1, 100⁰ = 1, x⁰ = 1"
+                },
+                {
+                    question: "When multiplying powers with the same base, what do you do?",
+                    answer: "Add the exponents: xᵃ × xᵇ = xᵃ⁺ᵇ. Example: x³ × x⁴ = x⁷"
+                },
+                {
+                    question: "When dividing powers with the same base, what do you do?",
+                    answer: "Subtract the exponents: xᵃ ÷ xᵇ = xᵃ⁻ᵇ. Example: x⁵ ÷ x² = x³"
+                },
+                {
+                    question: "What is a negative exponent?",
+                    answer: "x⁻ⁿ = 1/xⁿ (reciprocal with positive exponent). Example: 2⁻³ = 1/2³ = 1/8"
+                }
+            ]
+        };
+
+        // App State
+        let currentTopic = null;
+        let currentIndex = 0;
+        let currentCards = [];
+        let cardStatus = {}; // Track which cards are "known" vs "review"
+        let currentMode = "all";
+        let isFlipped = false;
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', initializeApp);
+
+        function initializeApp() {
+            createTopicButtons();
+            setupEventListeners();
+            loadProgress();
+            selectTopic(Object.keys(flashcardsData)[0]);
+        }
+
+        function createTopicButtons() {
+            const container = document.getElementById('topicButtons');
+            Object.keys(flashcardsData).forEach((topic, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'topic-btn' + (index === 0 ? ' active' : '');
+                btn.textContent = topic;
+                btn.onclick = () => selectTopic(topic);
+                container.appendChild(btn);
+            });
+        }
+
+        function selectTopic(topic) {
+            currentTopic = topic;
+            currentIndex = 0;
+            isFlipped = false;
+
+            // Update button states
+            document.querySelectorAll('.topic-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.textContent === topic);
+            });
+
+            updateCardList();
+            displayCard();
+            updateStats();
+        }
+
+        function updateCardList() {
+            const allCards = flashcardsData[currentTopic];
+
+            // Initialize status for new cards
+            allCards.forEach((card, index) => {
+                const key = `${currentTopic}-${index}`;
+                if (!(key in cardStatus)) {
+                    cardStatus[key] = 'new'; // 'new', 'known', or 'review'
+                }
+            });
+
+            // Filter based on study mode
+            if (currentMode === 'all') {
+                currentCards = allCards.map((card, index) => ({ ...card, index }));
+            } else if (currentMode === 'review') {
+                currentCards = allCards
+                    .map((card, index) => ({ ...card, index }))
+                    .filter(card => {
+                        const key = `${currentTopic}-${card.index}`;
+                        return cardStatus[key] === 'review';
+                    });
+            } else if (currentMode === 'shuffle') {
+                currentCards = allCards.map((card, index) => ({ ...card, index }));
+                currentCards = currentCards.sort(() => Math.random() - 0.5);
+            }
+
+            if (currentCards.length === 0) {
+                currentCards = flashcardsData[currentTopic].map((card, index) => ({ ...card, index }));
+            }
+        }
+
+        function displayCard() {
+            if (currentCards.length === 0) {
+                document.getElementById('frontContent').textContent = 'No cards to display';
+                document.getElementById('backContent').textContent = 'Select a topic';
+                return;
+            }
+
+            const card = currentCards[currentIndex];
+            document.getElementById('frontContent').textContent = card.question;
+            document.getElementById('backContent').textContent = card.answer;
+            document.getElementById('currentCard').textContent = currentIndex + 1;
+            document.getElementById('totalCardsNav').textContent = currentCards.length;
+
+            // Reset flip
+            document.getElementById('flashcard').classList.remove('flipped');
+            isFlipped = false;
+
+            // Update button states
+            document.getElementById('prevBtn').disabled = currentIndex === 0;
+            document.getElementById('nextBtn').disabled = currentIndex === currentCards.length - 1;
+        }
+
+        function updateStats() {
+            const allCards = flashcardsData[currentTopic];
+            let known = 0;
+            let review = 0;
+
+            allCards.forEach((card, index) => {
+                const key = `${currentTopic}-${index}`;
+                if (cardStatus[key] === 'known') known++;
+                else if (cardStatus[key] === 'review') review++;
+            });
+
+            const total = allCards.length;
+            const progress = total > 0 ? Math.round((known / total) * 100) : 0;
+
+            document.getElementById('totalCards').textContent = total;
+            document.getElementById('knownCards').textContent = known;
+            document.getElementById('reviewCards').textContent = review;
+            document.getElementById('progressPercent').textContent = progress + '%';
+            document.getElementById('progressFill').style.width = progress + '%';
+        }
+
+        function setupEventListeners() {
+            // Flashcard click to flip
+            document.getElementById('flashcard').addEventListener('click', flipCard);
+
+            // Navigation buttons
+            document.getElementById('prevBtn').addEventListener('click', previousCard);
+            document.getElementById('nextBtn').addEventListener('click', nextCard);
+
+            // Control buttons
+            document.getElementById('gotItBtn').addEventListener('click', markGotIt);
+            document.getElementById('reviewBtn').addEventListener('click', markReview);
+
+            // Study mode buttons
+            document.querySelectorAll('.mode-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+                    e.target.classList.add('active');
+                    currentMode = e.target.dataset.mode;
+                    currentIndex = 0;
+                    updateCardList();
+                    displayCard();
+                    updateStats();
+                });
+            });
+
+            // Keyboard shortcuts
+            document.addEventListener('keydown', handleKeyboard);
+
+            // Hamburger menu
+            const hamburger = document.getElementById('hamburger');
+            const navLinks = document.getElementById('navLinks');
+
+            hamburger.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+            });
+
+            // Close mobile menu when link is clicked
+            navLinks.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    navLinks.classList.remove('active');
+                });
+            });
+        }
+
+        function flipCard() {
+            document.getElementById('flashcard').classList.toggle('flipped');
+            isFlipped = !isFlipped;
+        }
+
+        function previousCard() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                displayCard();
+            }
+        }
+
+        function nextCard() {
+            if (currentIndex < currentCards.length - 1) {
+                currentIndex++;
+                displayCard();
+            }
+        }
+
+        function markGotIt() {
+            const card = currentCards[currentIndex];
+            const key = `${currentTopic}-${card.index}`;
+            cardStatus[key] = 'known';
+            saveProgress();
+            updateStats();
+            nextCard();
+        }
+
+        function markReview() {
+            const card = currentCards[currentIndex];
+            const key = `${currentTopic}-${card.index}`;
+            cardStatus[key] = 'review';
+            saveProgress();
+            updateStats();
+            nextCard();
+        }
+
+        function handleKeyboard(e) {
+            if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+
+            switch(e.code) {
+                case 'Space':
+                    e.preventDefault();
+                    flipCard();
+                    break;
+                case 'ArrowLeft':
+                    previousCard();
+                    break;
+                case 'ArrowRight':
+                    nextCard();
+                    break;
+                case 'KeyG':
+                    markGotIt();
+                    break;
+                case 'KeyR':
+                    markReview();
+                    break;
+            }
+        }
+
+        function saveProgress() {
+            localStorage.setItem('flashcardProgress', JSON.stringify(cardStatus));
+        }
+
+        function loadProgress() {
+            const saved = localStorage.getItem('flashcardProgress');
+            if (saved) {
+                cardStatus = JSON.parse(saved);
+            }
+        }
+    </script>
+</body>
+</html>

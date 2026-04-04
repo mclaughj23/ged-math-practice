@@ -1,0 +1,1520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GED Math Word Problems | Practice Test</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #1c1c1c;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        /* Navigation Bar */
+        nav {
+            background: #0f0f0f;
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        nav .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #58c4dd;
+            text-decoration: none;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: #ffffff;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-size: 1rem;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: #58c4dd;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: #58c4dd;
+            margin: 5px 0;
+            transition: 0.3s;
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: #0f0f0f;
+                gap: 0;
+            }
+
+            nav ul.active {
+                display: flex;
+            }
+
+            nav ul li {
+                border-top: 1px solid #333;
+            }
+
+            nav ul a {
+                display: block;
+                padding: 1rem 2rem;
+                width: 100%;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        h1 {
+            text-align: center;
+            color: #58c4dd;
+            margin-bottom: 2rem;
+            font-size: 2.5rem;
+        }
+
+        /* Welcome Screen */
+        .welcome-screen {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 70vh;
+        }
+
+        .welcome-card {
+            background: #2a2a2a;
+            border: 2px solid #58c4dd;
+            border-radius: 12px;
+            padding: 3rem;
+            max-width: 500px;
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .welcome-card h2 {
+            color: #ffd700;
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+        }
+
+        .welcome-card p {
+            color: #cccccc;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .name-input-group {
+            margin: 1.5rem 0;
+        }
+
+        .name-input-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #58c4dd;
+            font-weight: 600;
+        }
+
+        .name-input-group input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #58c4dd;
+            background: #1c1c1c;
+            color: #ffffff;
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .name-input-group input:focus {
+            outline: none;
+            border-color: #ffd700;
+            box-shadow: 0 0 8px rgba(88, 196, 221, 0.3);
+        }
+
+        .btn {
+            padding: 0.75rem 2rem;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .btn-primary {
+            background: #58c4dd;
+            color: #1c1c1c;
+        }
+
+        .btn-primary:hover {
+            background: #3fa8c4;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(88, 196, 221, 0.3);
+        }
+
+        .btn-secondary {
+            background: #ffd700;
+            color: #1c1c1c;
+        }
+
+        .btn-secondary:hover {
+            background: #ffed4e;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 215, 0, 0.3);
+        }
+
+        .btn-success {
+            background: #83c167;
+            color: #1c1c1c;
+        }
+
+        .btn-success:hover {
+            background: #6aae4e;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(131, 193, 103, 0.3);
+        }
+
+        .btn-danger {
+            background: #fc6255;
+            color: #ffffff;
+        }
+
+        .btn-danger:hover {
+            background: #e74c3c;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(252, 98, 85, 0.3);
+        }
+
+        /* Test Screen */
+        .test-screen {
+            display: none;
+        }
+
+        .progress-section {
+            background: #2a2a2a;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .progress-counter {
+            font-size: 1.1rem;
+            color: #58c4dd;
+            font-weight: 600;
+        }
+
+        .progress-bar-container {
+            width: 100%;
+            height: 12px;
+            background: #1c1c1c;
+            border-radius: 6px;
+            overflow: hidden;
+            margin-bottom: 1rem;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #58c4dd, #ffd700);
+            transition: width 0.3s ease;
+        }
+
+        .navigation-dots {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(30px, 1fr));
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .dot {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #444;
+            border: 2px solid #666;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            color: #aaa;
+            transition: all 0.3s;
+        }
+
+        .dot:hover {
+            border-color: #58c4dd;
+            background: #333;
+        }
+
+        .dot.answered {
+            background: #83c167;
+            border-color: #83c167;
+            color: #1c1c1c;
+            font-weight: 700;
+        }
+
+        .dot.flagged {
+            background: #ffd700;
+            border-color: #ffd700;
+            color: #1c1c1c;
+            font-weight: 700;
+        }
+
+        .dot.current {
+            background: #58c4dd;
+            border-color: #58c4dd;
+            color: #1c1c1c;
+            font-weight: 700;
+            box-shadow: 0 0 8px rgba(88, 196, 221, 0.6);
+        }
+
+        /* Question Card */
+        .question-card {
+            background: #2a2a2a;
+            border: 1px solid #444;
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .question-title {
+            font-size: 1.3rem;
+            color: #ffd700;
+            font-weight: 600;
+        }
+
+        .topic-label {
+            display: inline-block;
+            background: #58c4dd;
+            color: #1c1c1c;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .flag-btn {
+            background: none;
+            border: 2px solid #ffd700;
+            color: #ffd700;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .flag-btn:hover {
+            background: #ffd700;
+            color: #1c1c1c;
+        }
+
+        .flag-btn.flagged {
+            background: #ffd700;
+            color: #1c1c1c;
+        }
+
+        .question-text {
+            font-size: 1.2rem;
+            color: #ffffff;
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .choices {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .choice {
+            position: relative;
+        }
+
+        .choice input {
+            display: none;
+        }
+
+        .choice label {
+            display: block;
+            padding: 1rem;
+            background: #1c1c1c;
+            border: 2px solid #444;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .choice input:disabled + label {
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+        .choice label:hover {
+            border-color: #58c4dd;
+            background: #252525;
+        }
+
+        .choice input:checked + label {
+            border-color: #58c4dd;
+            background: #1a3a42;
+            color: #58c4dd;
+        }
+
+        .choice.correct label {
+            border-color: #83c167;
+            background: #1a2e1b;
+            color: #83c167;
+        }
+
+        .choice.incorrect label {
+            border-color: #fc6255;
+            background: #2e1c1c;
+            color: #fc6255;
+        }
+
+        .feedback {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            border-radius: 6px;
+            display: none;
+        }
+
+        .feedback.show {
+            display: block;
+        }
+
+        .feedback.correct {
+            background: #1a2e1b;
+            border-left: 4px solid #83c167;
+            color: #83c167;
+        }
+
+        .feedback.incorrect {
+            background: #2e1c1c;
+            border-left: 4px solid #fc6255;
+            color: #fc6255;
+        }
+
+        .feedback strong {
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .solution {
+            margin-top: 1.5rem;
+            padding: 1.5rem;
+            background: #252525;
+            border-left: 4px solid #ffd700;
+            border-radius: 6px;
+            display: none;
+        }
+
+        .solution.show {
+            display: block;
+        }
+
+        .solution-title {
+            color: #ffd700;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .solution-text {
+            color: #cccccc;
+            line-height: 1.8;
+        }
+
+        /* Navigation Buttons */
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .button-group .btn {
+            min-width: 120px;
+        }
+
+        /* Results Screen */
+        .results-screen {
+            display: none;
+        }
+
+        .results-card {
+            background: #2a2a2a;
+            border: 2px solid #58c4dd;
+            border-radius: 12px;
+            padding: 2rem;
+            max-width: 800px;
+            margin: 2rem auto;
+        }
+
+        .score-display {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .final-score {
+            font-size: 3.5rem;
+            color: #ffd700;
+            font-weight: 700;
+            margin: 1rem 0;
+        }
+
+        .score-message {
+            font-size: 1.3rem;
+            color: #58c4dd;
+            margin-bottom: 1rem;
+        }
+
+        .score-breakdown {
+            background: #1c1c1c;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .breakdown-item {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            padding: 1rem;
+            background: #252525;
+            border-radius: 6px;
+        }
+
+        .breakdown-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .breakdown-label {
+            color: #58c4dd;
+            font-weight: 600;
+        }
+
+        .breakdown-value {
+            color: #ffd700;
+            font-weight: 700;
+            text-align: right;
+        }
+
+        .review-section {
+            margin-top: 2rem;
+        }
+
+        .review-section h3 {
+            color: #58c4dd;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .review-item {
+            background: #252525;
+            border-left: 4px solid #58c4dd;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-radius: 4px;
+        }
+
+        .review-item.incorrect {
+            border-left-color: #fc6255;
+        }
+
+        .review-item.correct {
+            border-left-color: #83c167;
+        }
+
+        .review-question {
+            color: #ffffff;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .review-answer {
+            color: #cccccc;
+            font-size: 0.95rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .review-solution {
+            color: #ffd700;
+            font-size: 0.95rem;
+            margin-top: 0.5rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            .welcome-card {
+                padding: 2rem 1.5rem;
+            }
+
+            .question-card {
+                padding: 1.5rem;
+            }
+
+            .question-text {
+                font-size: 1.1rem;
+            }
+
+            .progress-info {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+            }
+
+            .breakdown-item {
+                grid-template-columns: 1fr;
+                gap: 0.5rem;
+            }
+
+            .breakdown-value {
+                text-align: left;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            .button-group .btn {
+                width: 100%;
+            }
+
+            .final-score {
+                font-size: 2.5rem;
+            }
+        }
+
+        /* Accessibility */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border-width: 0;
+        }
+
+        /* Animations */
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .question-card {
+            animation: slideIn 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav>
+        <div class="container">
+            <a href="index.html" class="logo">GED Math Practice</a>
+            <ul id="navMenu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="practice-test.html">Practice Test</a></li>
+                <li><a href="word-problems.html" class="active">Word Problems</a></li>
+                <li><a href="flashcards.html">Flashcards</a></li>
+                <li><a href="calculator.html">Calculator Guide</a></li>
+                <li><a href="formulas.html">Formula Sheet</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Welcome Screen -->
+        <div class="welcome-screen" id="welcomeScreen">
+            <div class="welcome-card">
+                <h2>GED Math Word Problems</h2>
+                <p>38 challenging questions themed around the Plainfield Public Library</p>
+                <p style="font-size: 0.95rem; color: #999;">Test your skills across all four major topics</p>
+
+                <div class="name-input-group">
+                    <label for="studentName">What's your name?</label>
+                    <input type="text" id="studentName" placeholder="Enter your name..." maxlength="50">
+                </div>
+
+                <button class="btn btn-primary" onclick="startTest()">Start Test</button>
+            </div>
+        </div>
+
+        <!-- Test Screen -->
+        <div class="test-screen" id="testScreen">
+            <h1>GED Math Word Problems</h1>
+
+            <div class="progress-section">
+                <div class="progress-info">
+                    <div class="progress-counter">
+                        Question <span id="currentQuestion">1</span> of 38
+                    </div>
+                    <div style="font-size: 0.95rem; color: #999;">
+                        Answered: <span id="answeredCount">0</span>/38
+                    </div>
+                </div>
+                <div class="progress-bar-container">
+                    <div class="progress-bar" id="progressBar" style="width: 0%;"></div>
+                </div>
+                <div class="navigation-dots" id="navigationDots"></div>
+            </div>
+
+            <div class="question-card" id="questionCard">
+                <div class="question-header">
+                    <div>
+                        <div class="topic-label" id="topicLabel"></div>
+                        <div class="question-title" id="questionTitle"></div>
+                    </div>
+                    <button class="flag-btn" id="flagBtn" onclick="toggleFlag()">
+                        <span id="flagIcon">🚩</span> Flag
+                    </button>
+                </div>
+
+                <div class="question-text" id="questionText"></div>
+
+                <div class="choices" id="choicesContainer"></div>
+
+                <div class="feedback" id="feedback"></div>
+
+                <div class="solution" id="solution">
+                    <div class="solution-title">Worked Solution:</div>
+                    <div class="solution-text" id="solutionText"></div>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn btn-secondary" onclick="previousQuestion()" id="prevBtn">← Previous</button>
+                    <button class="btn btn-primary" id="submitBtn" onclick="submitAnswer()">Submit Answer</button>
+                    <button class="btn btn-secondary" onclick="nextQuestion()" id="nextBtn" style="display:none;">Next →</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div class="results-screen" id="resultsScreen">
+            <div class="results-card">
+                <div class="score-display">
+                    <h2>Test Complete!</h2>
+                    <div class="score-message" id="studentGreeting">Congratulations!</div>
+                    <div class="final-score" id="finalScore">38/38</div>
+                    <div style="color: #999; font-size: 1rem;">Overall Score: <span id="percentScore">100%</span></div>
+                </div>
+
+                <div class="score-breakdown">
+                    <div class="breakdown-item">
+                        <div class="breakdown-label">Number Sense & Operations (Q1-12)</div>
+                        <div class="breakdown-value" id="scoreNS">12/12</div>
+                    </div>
+                    <div class="breakdown-item">
+                        <div class="breakdown-label">Pre-Algebra (Q13-20)</div>
+                        <div class="breakdown-value" id="scorePA">8/8</div>
+                    </div>
+                    <div class="breakdown-item">
+                        <div class="breakdown-label">Geometry & Measurement (Q21-30)</div>
+                        <div class="breakdown-value" id="scoreGM">10/10</div>
+                    </div>
+                    <div class="breakdown-item">
+                        <div class="breakdown-label">Data Analysis & Probability (Q31-38)</div>
+                        <div class="breakdown-value" id="scoreDAP">8/8</div>
+                    </div>
+                </div>
+
+                <div class="review-section">
+                    <h3>Answer Review</h3>
+                    <div id="reviewContent"></div>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn btn-success" onclick="retakeTest()">Retake Test</button>
+                    <button class="btn btn-secondary" onclick="goHome()">Back to Home</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Question Bank
+        const questions = [
+            {
+                id: 1,
+                topic: "Adding & Subtracting Whole Numbers",
+                category: "Number Sense & Operations",
+                text: "The Plainfield Library received 347 new books on Monday and 285 new books on Wednesday. They gave away 156 old books at a weekend sale. Overall, how many books did the library gain?",
+                choices: ["476", "508", "632", "788"],
+                correct: 0,
+                solution: "347 + 285 = 632 new books total. Then 632 - 156 = 476 books gained."
+            },
+            {
+                id: 2,
+                topic: "Multiplying & Dividing Whole Numbers",
+                category: "Number Sense & Operations",
+                text: "The library orders 24 packs of bookmarks with 15 bookmarks in each pack. They divide them equally among 8 display racks. How many bookmarks go on each rack?",
+                choices: ["30", "45", "48", "360"],
+                correct: 1,
+                solution: "24 × 15 = 360 total bookmarks. Then 360 ÷ 8 = 45 bookmarks per rack."
+            },
+            {
+                id: 3,
+                topic: "Order of Operations",
+                category: "Number Sense & Operations",
+                text: "A librarian buys 3 packs of stickers at $4 each and 2 rolls of tape at $3 each. She uses a $5-off coupon. How much does she pay?",
+                choices: ["$8", "$13", "$18", "$23"],
+                correct: 1,
+                solution: "Stickers: 3 × $4 = $12. Tape: 2 × $3 = $6. Total: $12 + $6 = $18. After coupon: $18 - $5 = $13."
+            },
+            {
+                id: 4,
+                topic: "Adding Fractions",
+                category: "Number Sense & Operations",
+                text: "Maria borrows a library book. She reads 1/4 of it on Monday and 1/3 of it on Tuesday. What fraction of the book has she read so far?",
+                choices: ["2/7", "2/12", "7/12", "1/2"],
+                correct: 2,
+                solution: "1/4 + 1/3: Find common denominator 12. 1/4 = 3/12, 1/3 = 4/12. So 3/12 + 4/12 = 7/12."
+            },
+            {
+                id: 5,
+                topic: "Multiplying Fractions",
+                category: "Number Sense & Operations",
+                text: "The library has 240 DVDs. Three-fourths of them are movies, and 2/3 of the movies are comedies. How many comedy DVDs are there?",
+                choices: ["80", "120", "160", "180"],
+                correct: 1,
+                solution: "Movies: 3/4 × 240 = 180. Comedies: 2/3 × 180 = 120 comedy DVDs."
+            },
+            {
+                id: 6,
+                topic: "Mixed Numbers",
+                category: "Number Sense & Operations",
+                text: "A recipe for library-event snacks needs 2 1/2 cups of flour and 1 3/4 cups of sugar. How many total cups of dry ingredients are needed?",
+                choices: ["3 1/4", "3 3/4", "4 1/4", "4 1/2"],
+                correct: 2,
+                solution: "Convert to improper fractions: 2 1/2 = 5/2 = 10/4 and 1 3/4 = 7/4. Add: 10/4 + 7/4 = 17/4 = 4 1/4 cups."
+            },
+            {
+                id: 7,
+                topic: "Adding & Subtracting Decimals",
+                category: "Number Sense & Operations",
+                text: "James has $20.00 to spend at the library book sale. He buys a novel for $7.95 and a bookmark for $2.50. How much money does he have left?",
+                choices: ["$9.45", "$9.55", "$10.45", "$12.05"],
+                correct: 1,
+                solution: "Total spent: $7.95 + $2.50 = $10.45. Money left: $20.00 - $10.45 = $9.55."
+            },
+            {
+                id: 8,
+                topic: "Multiplying & Dividing Decimals",
+                category: "Number Sense & Operations",
+                text: "The library café sells juice boxes for $1.35 each. Ms. Johnson buys 8 juice boxes for her reading group and pays with a $20 bill. How much change does she get?",
+                choices: ["$9.20", "$10.00", "$10.80", "$18.65"],
+                correct: 0,
+                solution: "Cost: 8 × $1.35 = $10.80. Change: $20.00 - $10.80 = $9.20."
+            },
+            {
+                id: 9,
+                topic: "Ratios",
+                category: "Number Sense & Operations",
+                text: "In the children's section, picture books and chapter books are in a ratio of 12:8. If there are 60 picture books, how many chapter books are there?",
+                choices: ["36", "40", "48", "90"],
+                correct: 1,
+                solution: "Ratio 12:8 simplifies to 3:2. 60 ÷ 3 = 20 groups. 20 × 2 = 40 chapter books."
+            },
+            {
+                id: 10,
+                topic: "Proportions",
+                category: "Number Sense & Operations",
+                text: "On a town map, 2 inches represents 5 miles. The library and the school are 7 inches apart on the map. What is the actual distance?",
+                choices: ["14.0 miles", "17.5 miles", "19.0 miles", "35.0 miles"],
+                correct: 1,
+                solution: "Set up proportion: 2/5 = 7/x. Cross multiply: 2x = 35. x = 17.5 miles."
+            },
+            {
+                id: 11,
+                topic: "Percent of a Number",
+                category: "Number Sense & Operations",
+                text: "The library has 200 books on the \"New Arrivals\" shelf. If 35% of them are fiction, how many books are not fiction?",
+                choices: ["35", "65", "70", "130"],
+                correct: 3,
+                solution: "Fiction books: 200 × 0.35 = 70. Non-fiction: 200 - 70 = 130 books."
+            },
+            {
+                id: 12,
+                topic: "Percent Discount",
+                category: "Number Sense & Operations",
+                text: "A library card costs $15.00 for adults. Students get a 20% discount, but there is a $2.00 processing fee added after the discount. What does a student pay in total?",
+                choices: ["$10.00", "$12.00", "$14.00", "$17.00"],
+                correct: 2,
+                solution: "Discount: 15 × 0.20 = $3. Card after discount: $15 - $3 = $12. Total with fee: $12 + $2 = $14."
+            },
+            {
+                id: 13,
+                topic: "One-Step Equations",
+                category: "Pre-Algebra",
+                text: "A librarian puts out half of her books for a display, then adds 14 donated books back into the storage box. The box now has 33 books. How many books were originally in the box?",
+                choices: ["19", "33", "38", "47"],
+                correct: 2,
+                solution: "Set up equation: x/2 + 14 = 33. Solve: x/2 = 19. x = 38 original books."
+            },
+            {
+                id: 14,
+                topic: "Two-Step Equations",
+                category: "Pre-Algebra",
+                text: "Ms. Rivera is organizing a library event. She spends $5 on decorations and then buys treat bags at $3 each. If she spent $32 total, how many treat bags did she buy?",
+                choices: ["7", "9", "10", "27"],
+                correct: 1,
+                solution: "Set up equation: 3t + 5 = 32. Subtract 5: 3t = 27. Divide by 3: t = 9 treat bags."
+            },
+            {
+                id: 15,
+                topic: "Inequalities",
+                category: "Pre-Algebra",
+                text: "The library elevator holds at most 800 pounds. Mr. Jackson weighs 195 pounds and is carrying a 45-pound box of books. How many additional 40-pound boxes can he bring in the elevator?",
+                choices: ["12", "14", "15", "20"],
+                correct: 1,
+                solution: "Weight used: 195 + 45 = 240 lbs. Weight left: 800 - 240 = 560 lbs. Boxes: 560 ÷ 40 = 14 boxes."
+            },
+            {
+                id: 16,
+                topic: "Patterns & Sequences",
+                category: "Pre-Algebra",
+                text: "The library is stacking books for a display. Row 1 has 3 books, Row 2 has 6, Row 3 has 9, and so on. How many books are needed in total for Rows 1 through 10?",
+                choices: ["30", "55", "150", "165"],
+                correct: 3,
+                solution: "Each row n has 3n books. Sum = 3(1+2+...+10) = 3 × 55 = 165 total books."
+            },
+            {
+                id: 17,
+                topic: "Exponents",
+                category: "Pre-Algebra",
+                text: "A librarian orders 4² boxes of pencils (10 pencils per box) and 3² boxes of erasers (8 erasers per box). How many items did she order in total?",
+                choices: ["72", "160", "232", "250"],
+                correct: 2,
+                solution: "4² = 16 boxes of pencils: 16 × 10 = 160. 3² = 9 boxes of erasers: 9 × 8 = 72. Total: 160 + 72 = 232."
+            },
+            {
+                id: 18,
+                topic: "Square Roots",
+                category: "Pre-Algebra",
+                text: "The library has a square reading rug with an area of 144 square feet. A rectangular table that is 3 feet wide is placed along one edge, centered. How many feet of rug are visible on each side of the table along that edge?",
+                choices: ["3.0 ft", "4.5 ft", "6.0 ft", "9.0 ft"],
+                correct: 1,
+                solution: "Side length: √144 = 12 feet. Space left along edge: 12 - 3 = 9 feet. Each side: 9 ÷ 2 = 4.5 feet."
+            },
+            {
+                id: 19,
+                topic: "Order of Operations with Parentheses",
+                category: "Pre-Algebra",
+                text: "The library needs supply boxes. The number of boxes is: 3 × (8 + 4) − 2 × 5. If each box costs $4, what is the total cost?",
+                choices: ["$72", "$96", "$104", "$120"],
+                correct: 2,
+                solution: "Calculate boxes: 3(8+4) - 2(5) = 3(12) - 10 = 36 - 10 = 26 boxes. Cost: 26 × $4 = $104."
+            },
+            {
+                id: 20,
+                topic: "Negative Numbers / Integers",
+                category: "Pre-Algebra",
+                text: "The library basement floor is 12 feet below ground level (−12 ft). The book elevator goes from the basement to the 2nd floor, which is 18 feet above ground level (+18 ft). How far does the elevator travel?",
+                choices: ["6 ft", "18 ft", "30 ft", "47 ft"],
+                correct: 2,
+                solution: "Distance from -12 to +18: |18 - (-12)| = 18 + 12 = 30 feet."
+            },
+            {
+                id: 21,
+                topic: "Perimeter",
+                category: "Geometry & Measurement",
+                text: "The library is putting a decorative border around a rectangular bulletin board that is 6 feet long and 4 feet wide. Border material costs $2.50 per foot. What is the total cost?",
+                choices: ["$25.00", "$40.00", "$50.00", "$60.00"],
+                correct: 2,
+                solution: "Perimeter: 2(6 + 4) = 2(10) = 20 feet. Cost: 20 × $2.50 = $50.00."
+            },
+            {
+                id: 22,
+                topic: "Area of Rectangles",
+                category: "Geometry & Measurement",
+                text: "The library garden is 15 ft long and 8 ft wide. A triangular flower bed (base 8 ft, height 5 ft) is inside the garden. The rest is grass. How many square feet of grass are there?",
+                choices: ["20 sq ft", "80 sq ft", "100 sq ft", "120 sq ft"],
+                correct: 2,
+                solution: "Rectangle: 15 × 8 = 120 sq ft. Triangle: (1/2) × 8 × 5 = 20 sq ft. Grass: 120 - 20 = 100 sq ft."
+            },
+            {
+                id: 23,
+                topic: "Area of Triangles",
+                category: "Geometry & Measurement",
+                text: "A triangular reading nook has a base of 10 feet and a height of 6 feet. A rectangular rug (4 ft × 3 ft) is placed inside. How much floor is not covered by the rug?",
+                choices: ["12 sq ft", "18 sq ft", "30 sq ft", "48 sq ft"],
+                correct: 1,
+                solution: "Triangle area: (1/2) × 10 × 6 = 30 sq ft. Rug: 4 × 3 = 12 sq ft. Uncovered: 30 - 12 = 18 sq ft."
+            },
+            {
+                id: 24,
+                topic: "Area of Circles",
+                category: "Geometry & Measurement",
+                text: "The library has a circular rug with radius 5 feet. A new rug of the same size costs $4.00 per square foot. What would the new rug cost? (Use π ≈ 3.14.)",
+                choices: ["$62.80", "$78.50", "$157.00", "$314.00"],
+                correct: 3,
+                solution: "Area: 3.14 × 5² = 3.14 × 25 = 78.50 sq ft. Cost: 78.50 × $4.00 = $314.00."
+            },
+            {
+                id: 25,
+                topic: "Volume of Rectangular Prisms",
+                category: "Geometry & Measurement",
+                text: "The library has a storage box that is 3 ft long, 2 ft wide, and 4 ft tall. Each cubic foot holds 5 books. How many books can the box hold?",
+                choices: ["24", "45", "60", "120"],
+                correct: 3,
+                solution: "Volume: 3 × 2 × 4 = 24 cubic feet. Books: 24 × 5 = 120 books."
+            },
+            {
+                id: 26,
+                topic: "Unit Conversion",
+                category: "Geometry & Measurement",
+                text: "The library garden fence is 5 yards and 2 feet long. Rope costs $0.75 per foot. How much does it cost to run rope along the entire fence? (Hint: 1 yard = 3 feet.)",
+                choices: ["$5.25", "$11.25", "$12.75", "$15.00"],
+                correct: 2,
+                solution: "Length: 5 × 3 + 2 = 15 + 2 = 17 feet. Cost: 17 × $0.75 = $12.75."
+            },
+            {
+                id: 27,
+                topic: "Angles: Complementary",
+                category: "Geometry & Measurement",
+                text: "Two angles are complementary (they add up to 90°). One angle is 3x degrees and the other is (x + 10) degrees. What is the measure of the larger angle?",
+                choices: ["20°", "30°", "60°", "90°"],
+                correct: 2,
+                solution: "Set up: 3x + (x + 10) = 90. Solve: 4x + 10 = 90, 4x = 80, x = 20. Larger angle: 3(20) = 60°."
+            },
+            {
+                id: 28,
+                topic: "Triangle Angle Sum",
+                category: "Geometry & Measurement",
+                text: "A triangular library sign has two angles measuring 55° and 75°. What is the measure of the third angle?",
+                choices: ["40°", "50°", "55°", "130°"],
+                correct: 1,
+                solution: "Sum of angles in a triangle = 180°. Third angle: 180 - 55 - 75 = 50°."
+            },
+            {
+                id: 29,
+                topic: "Coordinate Plane",
+                category: "Geometry & Measurement",
+                text: "On a grid map, the library is at (2, 1) and the park is at (2, 7). You walk from the library to the park, then turn and walk to the school at (6, 7). What is the total distance you walked?",
+                choices: ["4 units", "6 units", "8 units", "10 units"],
+                correct: 3,
+                solution: "Library to park: |7 - 1| = 6 units (vertical). Park to school: |6 - 2| = 4 units (horizontal). Total: 6 + 4 = 10 units."
+            },
+            {
+                id: 30,
+                topic: "Measurement: Capacity",
+                category: "Geometry & Measurement",
+                text: "The library buys 3 gallons of paint. Each gallon covers 350 square feet. The walls total 875 square feet. How many square feet of coverage will be left over after painting the walls?",
+                choices: ["125 sq ft", "175 sq ft", "350 sq ft", "875 sq ft"],
+                correct: 1,
+                solution: "Total coverage: 3 × 350 = 1,050 sq ft. Left over: 1,050 - 875 = 175 sq ft."
+            },
+            {
+                id: 31,
+                topic: "Mean / Average",
+                category: "Data Analysis & Probability",
+                text: "Five students took a math quiz at the library. Their scores were: 85, 92, 78, 88, and 92. What is the mean (average) score?",
+                choices: ["78", "87", "88", "92"],
+                correct: 1,
+                solution: "Sum: 85 + 92 + 78 + 88 + 92 = 435. Mean: 435 ÷ 5 = 87."
+            },
+            {
+                id: 32,
+                topic: "Median",
+                category: "Data Analysis & Probability",
+                text: "The library tracked daily checkouts for a week: 23, 45, 31, 18, 52, 31, 40. What is the median number of checkouts?",
+                choices: ["18", "31", "34", "40"],
+                correct: 1,
+                solution: "Sorted: 18, 23, 31, 31, 40, 45, 52. With 7 values, the median is the 4th value = 31."
+            },
+            {
+                id: 33,
+                topic: "Mode & Range",
+                category: "Data Analysis & Probability",
+                text: "Students read the following numbers of books this month: 12, 5, 8, 15, 3, 8, 20. What is the range?",
+                choices: ["8", "15", "17", "20"],
+                correct: 2,
+                solution: "Maximum: 20. Minimum: 3. Range: 20 - 3 = 17."
+            },
+            {
+                id: 34,
+                topic: "Reading Tables",
+                category: "Data Analysis & Probability",
+                text: "The library tracked book checkouts by genre: Jan(Fiction:120, Non-Fiction:85, Children's:95), Feb(105, 90, 110), Mar(140, 75, 125). How many more total checkouts were there in March than in January?",
+                choices: ["20", "35", "40", "340"],
+                correct: 2,
+                solution: "Jan total: 120 + 85 + 95 = 300. Mar total: 140 + 75 + 125 = 340. Difference: 340 - 300 = 40."
+            },
+            {
+                id: 35,
+                topic: "Data & Proportional Reasoning",
+                category: "Data Analysis & Probability",
+                text: "The library surveyed students about favorite genres: Adventure (45), Mystery (30), Fantasy (55), Science (20). The library has $300 to spend on new books and will divide the budget in proportion to popularity. How much should go to Fantasy books?",
+                choices: ["$55.00", "$75.00", "$110.00", "$150.00"],
+                correct: 2,
+                solution: "Total surveyed: 45 + 30 + 55 + 20 = 150. Fantasy proportion: (55/150) × $300 = $110.00."
+            },
+            {
+                id: 36,
+                topic: "Probability: Basic",
+                category: "Data Analysis & Probability",
+                text: "A bag has 5 red, 3 blue, and 2 green marbles (10 total) for a library game. If you draw one marble at random, what is the probability it is red or green? If 100 draws are made (putting the marble back each time), how many times would you expect red or green?",
+                choices: ["30", "50", "70", "100"],
+                correct: 2,
+                solution: "P(red or green) = (5+2)/10 = 7/10 = 0.7. In 100 draws: 100 × 0.7 = 70 times."
+            },
+            {
+                id: 37,
+                topic: "Probability: Two Events",
+                category: "Data Analysis & Probability",
+                text: "A spinner has 4 equal sections: Red, Blue, Green, and Yellow. You spin twice. What is the probability of landing on Red both times?",
+                choices: ["1/2", "1/4", "1/8", "1/16"],
+                correct: 3,
+                solution: "P(Red first) = 1/4. P(Red second) = 1/4. P(both Red) = (1/4) × (1/4) = 1/16."
+            },
+            {
+                id: 38,
+                topic: "Counting Principle",
+                category: "Data Analysis & Probability",
+                text: "The library café offers 4 flavors of hot chocolate and 3 types of cookies. How many different hot-chocolate-and-cookie combinations are possible? If each combo costs $3.50, how much would it cost to try every combination?",
+                choices: ["$24.50", "$35.00", "$42.00", "$49.00"],
+                correct: 2,
+                solution: "Combinations: 4 × 3 = 12. Cost: 12 × $3.50 = $42.00."
+            }
+        ];
+
+        // State Management
+        let currentQuestionIndex = 0;
+        let studentName = "";
+        let answers = new Array(38).fill(null);
+        let flagged = new Array(38).fill(false);
+        let answered = new Array(38).fill(false);
+        let submitted = false;
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            setupHamburgerMenu();
+            createNavigationDots();
+        });
+
+        // Hamburger Menu
+        function setupHamburgerMenu() {
+            const hamburger = document.getElementById('hamburger');
+            const navMenu = document.getElementById('navMenu');
+
+            hamburger.addEventListener('click', function() {
+                navMenu.classList.toggle('active');
+            });
+
+            document.querySelectorAll('nav a').forEach(link => {
+                link.addEventListener('click', function() {
+                    navMenu.classList.remove('active');
+                });
+            });
+        }
+
+        // Navigation Dots
+        function createNavigationDots() {
+            const container = document.getElementById('navigationDots');
+            container.innerHTML = '';
+
+            for (let i = 0; i < 38; i++) {
+                const dot = document.createElement('button');
+                dot.className = 'dot';
+                dot.textContent = i + 1;
+                dot.setAttribute('aria-label', `Go to question ${i + 1}`);
+
+                if (i === currentQuestionIndex) {
+                    dot.classList.add('current');
+                }
+                if (answered[i]) {
+                    dot.classList.add('answered');
+                }
+                if (flagged[i]) {
+                    dot.classList.add('flagged');
+                }
+
+                dot.addEventListener('click', function() {
+                    currentQuestionIndex = i;
+                    displayQuestion();
+                });
+
+                container.appendChild(dot);
+            }
+        }
+
+        // Start Test
+        function startTest() {
+            const nameInput = document.getElementById('studentName');
+            studentName = nameInput.value.trim();
+
+            if (!studentName) {
+                alert('Please enter your name to start the test.');
+                return;
+            }
+
+            document.getElementById('welcomeScreen').style.display = 'none';
+            document.getElementById('testScreen').style.display = 'block';
+            displayQuestion();
+        }
+
+        // Display Question
+        function displayQuestion() {
+            const q = questions[currentQuestionIndex];
+            submitted = false;
+
+            // Update header
+            document.getElementById('currentQuestion').textContent = currentQuestionIndex + 1;
+            document.getElementById('topicLabel').textContent = q.topic;
+            document.getElementById('questionTitle').textContent = `Question ${q.id}`;
+            document.getElementById('questionText').textContent = q.text;
+
+            // Update progress
+            updateProgress();
+
+            // Display choices
+            const choicesContainer = document.getElementById('choicesContainer');
+            choicesContainer.innerHTML = '';
+
+            q.choices.forEach((choice, index) => {
+                const label = String.fromCharCode(65 + index); // A, B, C, D
+                const choiceDiv = document.createElement('div');
+                choiceDiv.className = 'choice';
+
+                const input = document.createElement('input');
+                input.type = 'radio';
+                input.name = 'answer';
+                input.id = `choice-${index}`;
+                input.value = index;
+                input.disabled = submitted;
+                if (answers[currentQuestionIndex] === index) {
+                    input.checked = true;
+                }
+
+                const choiceLabel = document.createElement('label');
+                choiceLabel.htmlFor = `choice-${index}`;
+                choiceLabel.textContent = `${label}) ${choice}`;
+
+                choiceDiv.appendChild(input);
+                choiceDiv.appendChild(choiceLabel);
+                choicesContainer.appendChild(choiceDiv);
+            });
+
+            // Clear feedback and solution
+            document.getElementById('feedback').classList.remove('show', 'correct', 'incorrect');
+            document.getElementById('solution').classList.remove('show');
+
+            // Update button visibility
+            updateButtonVisibility();
+
+            // Update flag button
+            updateFlagButton();
+        }
+
+        function updateProgress() {
+            const answeredCount = answered.filter(a => a).length;
+            document.getElementById('answeredCount').textContent = answeredCount;
+            document.getElementById('progressBar').style.width = (answeredCount / 38 * 100) + '%';
+
+            // Update navigation dots
+            const dots = document.querySelectorAll('.dot');
+            dots.forEach((dot, index) => {
+                dot.classList.remove('current', 'answered', 'flagged');
+
+                if (index === currentQuestionIndex) {
+                    dot.classList.add('current');
+                }
+                if (answered[index]) {
+                    dot.classList.add('answered');
+                }
+                if (flagged[index]) {
+                    dot.classList.add('flagged');
+                }
+            });
+        }
+
+        function updateButtonVisibility() {
+            const prevBtn = document.getElementById('prevBtn');
+            const submitBtn = document.getElementById('submitBtn');
+            const nextBtn = document.getElementById('nextBtn');
+
+            prevBtn.disabled = currentQuestionIndex === 0;
+
+            if (submitted) {
+                submitBtn.style.display = 'none';
+                nextBtn.style.display = 'inline-block';
+                nextBtn.disabled = currentQuestionIndex === 37;
+            } else {
+                submitBtn.style.display = 'inline-block';
+                nextBtn.style.display = 'none';
+            }
+        }
+
+        function updateFlagButton() {
+            const flagBtn = document.getElementById('flagBtn');
+            if (flagged[currentQuestionIndex]) {
+                flagBtn.classList.add('flagged');
+                flagBtn.textContent = '🚩 Flagged';
+            } else {
+                flagBtn.classList.remove('flagged');
+                flagBtn.textContent = '🚩 Flag';
+            }
+        }
+
+        // Submit Answer
+        function submitAnswer() {
+            const selected = document.querySelector('input[name="answer"]:checked');
+
+            if (!selected) {
+                alert('Please select an answer before submitting.');
+                return;
+            }
+
+            const selectedIndex = parseInt(selected.value);
+            answers[currentQuestionIndex] = selectedIndex;
+            answered[currentQuestionIndex] = true;
+            submitted = true;
+
+            const q = questions[currentQuestionIndex];
+            const isCorrect = selectedIndex === q.correct;
+
+            // Show feedback
+            const feedback = document.getElementById('feedback');
+            feedback.classList.add('show');
+            feedback.classList.toggle('correct', isCorrect);
+            feedback.classList.toggle('incorrect', !isCorrect);
+
+            const feedbackText = isCorrect ?
+                '<strong>✓ Correct!</strong>' :
+                '<strong>✗ Incorrect</strong>';
+
+            let fullFeedback = feedbackText;
+            if (!isCorrect) {
+                const correctLabel = String.fromCharCode(65 + q.correct);
+                fullFeedback += `<br>The correct answer is ${correctLabel}) ${q.choices[q.correct]}`;
+            }
+
+            feedback.innerHTML = fullFeedback;
+
+            // Show solution
+            const solution = document.getElementById('solution');
+            solution.classList.add('show');
+            document.getElementById('solutionText').textContent = q.solution;
+
+            // Disable all choices
+            document.querySelectorAll('input[name="answer"]').forEach(input => {
+                input.disabled = true;
+            });
+
+            // Highlight correct/incorrect
+            const choices = document.querySelectorAll('.choice');
+            choices.forEach((choice, index) => {
+                choice.classList.remove('correct', 'incorrect');
+                if (index === q.correct) {
+                    choice.classList.add('correct');
+                } else if (index === selectedIndex && !isCorrect) {
+                    choice.classList.add('incorrect');
+                }
+            });
+
+            updateButtonVisibility();
+            updateProgress();
+        }
+
+        // Navigation
+        function previousQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                displayQuestion();
+            }
+        }
+
+        function nextQuestion() {
+            if (currentQuestionIndex < 37) {
+                currentQuestionIndex++;
+                displayQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function toggleFlag() {
+            flagged[currentQuestionIndex] = !flagged[currentQuestionIndex];
+            updateFlagButton();
+            updateProgress();
+        }
+
+        // Results
+        function showResults() {
+            document.getElementById('testScreen').style.display = 'none';
+            document.getElementById('resultsScreen').style.display = 'block';
+
+            // Calculate scores
+            let totalCorrect = 0;
+            const categoryScores = {
+                'Number Sense & Operations': { correct: 0, total: 12 },
+                'Pre-Algebra': { correct: 0, total: 8 },
+                'Geometry & Measurement': { correct: 0, total: 10 },
+                'Data Analysis & Probability': { correct: 0, total: 8 }
+            };
+
+            questions.forEach((q, index) => {
+                if (answers[index] === q.correct) {
+                    totalCorrect++;
+                    categoryScores[q.category].correct++;
+                }
+            });
+
+            // Update display
+            document.getElementById('studentGreeting').textContent = `Great work, ${studentName}!`;
+            document.getElementById('finalScore').textContent = `${totalCorrect}/38`;
+            document.getElementById('percentScore').textContent = Math.round(totalCorrect / 38 * 100) + '%';
+
+            // Category scores
+            document.getElementById('scoreNS').textContent =
+                `${categoryScores['Number Sense & Operations'].correct}/${categoryScores['Number Sense & Operations'].total}`;
+            document.getElementById('scorePA').textContent =
+                `${categoryScores['Pre-Algebra'].correct}/${categoryScores['Pre-Algebra'].total}`;
+            document.getElementById('scoreGM').textContent =
+                `${categoryScores['Geometry & Measurement'].correct}/${categoryScores['Geometry & Measurement'].total}`;
+            document.getElementById('scoreDAP').textContent =
+                `${categoryScores['Data Analysis & Probability'].correct}/${categoryScores['Data Analysis & Probability'].total}`;
+
+            // Generate review
+            generateReview();
+        }
+
+        function generateReview() {
+            const reviewContent = document.getElementById('reviewContent');
+            reviewContent.innerHTML = '';
+
+            questions.forEach((q, index) => {
+                const isCorrect = answers[index] === q.correct;
+                const selectedChoice = answers[index] !== null ?
+                    String.fromCharCode(65 + answers[index]) : 'Not answered';
+                const correctChoice = String.fromCharCode(65 + q.correct);
+
+                const reviewItem = document.createElement('div');
+                reviewItem.className = `review-item ${isCorrect ? 'correct' : 'incorrect'}`;
+
+                let html = `<div class="review-question">Q${q.id}: ${q.text}</div>`;
+                html += `<div class="review-answer">Your answer: ${selectedChoice}${answers[index] !== null ? ` - ${q.choices[answers[index]]}` : ''}</div>`;
+
+                if (!isCorrect) {
+                    html += `<div class="review-answer">Correct answer: ${correctChoice} - ${q.choices[q.correct]}</div>`;
+                }
+
+                html += `<div class="review-solution"><strong>Solution:</strong> ${q.solution}</div>`;
+
+                reviewItem.innerHTML = html;
+                reviewContent.appendChild(reviewItem);
+            });
+        }
+
+        // Actions
+        function retakeTest() {
+            currentQuestionIndex = 0;
+            studentName = "";
+            answers = new Array(38).fill(null);
+            flagged = new Array(38).fill(false);
+            answered = new Array(38).fill(false);
+            submitted = false;
+
+            document.getElementById('studentName').value = '';
+            document.getElementById('resultsScreen').style.display = 'none';
+            document.getElementById('welcomeScreen').style.display = 'flex';
+            document.getElementById('studentName').focus();
+        }
+
+        function goHome() {
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>

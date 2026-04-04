@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GED Math Diagnostic Test | 20 Questions</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #1c1c1c;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        /* Navigation Bar */
+        nav {
+            background: #0f0f0f;
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        nav .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #58c4dd;
+            text-decoration: none;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: #ffffff;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-size: 1rem;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: #58c4dd;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: #58c4dd;
+            margin: 5px 0;
+            transition: 0.3s;
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: #0f0f0f;
+                gap: 0;
+            }
+
+            nav ul.active {
+                display: flex;
+            }
+
+            nav ul li {
+                border-top: 1px solid #333;
+            }
+
+            nav ul a {
+                display: block;
+                padding: 1rem 2rem;
+                width: 100%;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        h1 {
+            text-align: center;
+            color: #58c4dd;
+            margin-bottom: 2rem;
+            font-size: 2.5rem;
+        }
+
+        /* Welcome Screen */
+        .welcome-screen {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 70vh;
+        }
+
+        .welcome-card {
+            background: #2a2a2a;
+            border: 2px solid #58c4dd;
+            border-radius: 12px;
+            padding: 3rem;
+            max-width: 500px;
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .welcome-card h2 {
+            color: #ffd700;
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+        }
+
+        .welcome-card p {
+            color: #cccccc;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .name-input-group {
+            margin: 1.5rem 0;
+        }
+
+        .name-input-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #58c4dd;
+            font-weight: 600;
+        }
+
+        .name-input-group input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #58c4dd;
+            background: #1c1c1c;
+            color: #ffffff;
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .name-input-group input:focus {
+            outline: none;
+            border-color: #ffd700;
+            box-shadow: 0 0 8px rgba(88, 196, 221, 0.3);
+        }
+
+        .btn {
+            padding: 0.75rem 2rem;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .btn-primary {
+            background: #58c4dd;
+            color: #1c1c1c;
+        }
+
+        .btn-primary:hover {
+            background: #3fa8c4;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(88, 196, 221, 0.3);
+        }
+
+        .btn-secondary {
+            background: #ffd700;
+            color: #1c1c1c;
+        }
+
+        .btn-secondary:hover {
+            background: #ffed4e;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 215, 0, 0.3);
+        }
+
+        .btn-success {
+            background: #83c167;
+            color: #1c1c1c;
+        }
+
+        .btn-success:hover {
+            background: #6aae4e;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(131, 193, 103, 0.3);
+        }
+
+        .btn-danger {
+            background: #fc6255;
+            color: #ffffff;
+        }
+
+        .btn-danger:hover {
+            background: #e74c3c;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(252, 98, 85, 0.3);
+        }
+
+        /* Test Screen */
+        .test-screen {
+            display: none;
+        }
+
+        .progress-section {
+            background: #2a2a2a;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .progress-counter {
+            font-size: 1.1rem;
+            color: #58c4dd;
+            font-weight: 600;
+        }
+
+        .progress-bar-container {
+            width: 100%;
+            height: 12px;
+            background: #1c1c1c;
+            border-radius: 6px;
+            overflow: hidden;
+            margin-bottom: 1rem;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #58c4dd, #ffd700);
+            transition: width 0.3s ease;
+        }
+
+        .navigation-dots {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(30px, 1fr));
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .dot {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #444;
+            border: 2px solid #666;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            color: #aaa;
+            transition: all 0.3s;
+        }
+
+        .dot:hover {
+            border-color: #58c4dd;
+            background: #333;
+        }
+
+        .dot.answered {
+            background: #83c167;
+            border-color: #83c167;
+            color: #1c1c1c;
+            font-weight: 700;
+        }
+
+        .dot.flagged {
+            background: #ffd700;
+            border-color: #ffd700;
+            color: #1c1c1c;
+            font-weight: 700;
+        }
+
+        .dot.current {
+            background: #58c4dd;
+            border-color: #58c4dd;
+            color: #1c1c1c;
+            font-weight: 700;
+            box-shadow: 0 0 8px rgba(88, 196, 221, 0.6);
+        }
+
+        /* Question Card */
+        .question-card {
+            background: #2a2a2a;
+            border: 1px solid #444;
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .question-title {
+            font-size: 1.3rem;
+            color: #ffd700;
+            font-weight: 600;
+        }
+
+        .topic-label {
+            display: inline-block;
+            background: #58c4dd;
+            color: #1c1c1c;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .flag-btn {
+            background: none;
+            border: 2px solid #ffd700;
+            color: #ffd700;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .flag-btn:hover {
+            background: #ffd700;
+            color: #1c1c1c;
+        }
+
+        .flag-btn.flagged {
+            background: #ffd700;
+            color: #1c1c1c;
+        }
+
+        .question-text {
+            font-size: 1.2rem;
+            color: #ffffff;
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .choices {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .choice {
+            position: relative;
+        }
+
+        .choice input {
+            display: none;
+        }
+
+        .choice label {
+            display: block;
+            background: #1c1c1c;
+            border: 2px solid #444;
+            padding: 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1.05rem;
+        }
+
+        .choice input:checked + label {
+            background: #58c4dd;
+            border-color: #58c4dd;
+            color: #1c1c1c;
+            font-weight: 600;
+        }
+
+        .choice label:hover {
+            border-color: #58c4dd;
+            background: #252525;
+        }
+
+        /* Feedback */
+        .feedback {
+            display: none;
+            margin-top: 2rem;
+            padding: 1.5rem;
+            border-radius: 8px;
+        }
+
+        .feedback.correct {
+            background: #1a3a2a;
+            border-left: 4px solid #83c167;
+            color: #a8e6c9;
+        }
+
+        .feedback.incorrect {
+            background: #3a1a1a;
+            border-left: 4px solid #fc6255;
+            color: #ffb3b3;
+        }
+
+        .feedback-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            font-size: 1.05rem;
+        }
+
+        .feedback-content {
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Navigation Buttons */
+        .test-navigation {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        .btn-nav {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            background: #444;
+            color: #ffffff;
+        }
+
+        .btn-nav:hover {
+            background: #555;
+        }
+
+        .btn-nav:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Results Screen */
+        .results-screen {
+            display: none;
+        }
+
+        .results-card {
+            background: #2a2a2a;
+            border: 2px solid #58c4dd;
+            border-radius: 12px;
+            padding: 3rem;
+            max-width: 600px;
+            margin: 2rem auto;
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        .results-card h2 {
+            color: #ffd700;
+            margin-bottom: 2rem;
+            font-size: 2rem;
+        }
+
+        .score-display {
+            background: #1c1c1c;
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .score-number {
+            font-size: 3.5rem;
+            color: #58c4dd;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .score-label {
+            color: #cccccc;
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .topic-results {
+            background: #1c1c1c;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            text-align: left;
+        }
+
+        .topic-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #333;
+            font-size: 1.05rem;
+        }
+
+        .topic-row:last-child {
+            border-bottom: none;
+        }
+
+        .topic-name {
+            color: #58c4dd;
+            font-weight: 600;
+        }
+
+        .topic-score {
+            color: #ffd700;
+            font-weight: 600;
+        }
+
+        .topic-score.perfect {
+            color: #83c167;
+        }
+
+        .topic-score.poor {
+            color: #fc6255;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+
+            h1 {
+                font-size: 1.8rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .welcome-card {
+                padding: 2rem 1.5rem;
+            }
+
+            .question-card {
+                padding: 1.5rem;
+            }
+
+            .question-text {
+                font-size: 1.1rem;
+            }
+
+            .results-card {
+                padding: 2rem 1.5rem;
+            }
+
+            .score-number {
+                font-size: 2.5rem;
+            }
+
+            .navigation-dots {
+                grid-template-columns: repeat(auto-fit, minmax(25px, 1fr));
+            }
+
+            .dot {
+                width: 25px;
+                height: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav>
+        <div class="container">
+            <a href="index.html" class="logo">GED Math Practice</a>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul id="navMenu" class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="practice-test.html" class="active">Practice Test</a></li>
+                <li><a href="word-problems.html">Word Problems</a></li>
+                <li><a href="flashcards.html">Flashcards</a></li>
+                <li><a href="calculator.html">Calculator Guide</a></li>
+                <li><a href="formulas.html">Formula Sheet</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Welcome Screen -->
+        <div class="welcome-screen" id="welcomeScreen">
+            <div class="welcome-card">
+                <h2>GED Math Diagnostic Test</h2>
+                <p>20 Questions | 45 Minutes</p>
+                <p style="color: #999; font-size: 0.95rem; margin: 1rem 0;">
+                    Quick assessment covering all major GED math topics
+                </p>
+                <p style="color: #999; margin-bottom: 2rem;">
+                    <strong>Topics:</strong> Number Sense, Algebra, Geometry, Statistics & Probability
+                </p>
+
+                <div class="name-input-group">
+                    <label for="studentName">Enter your name (optional)</label>
+                    <input type="text" id="studentName" placeholder="Your name" />
+                </div>
+
+                <button class="btn btn-primary" id="startBtn">Start Test</button>
+            </div>
+        </div>
+
+        <!-- Test Screen -->
+        <div class="test-screen" id="testScreen">
+            <div class="progress-section">
+                <div class="progress-info">
+                    <span class="progress-counter">Question <span id="currentQuestion">1</span> of 20</span>
+                    <span class="progress-counter" id="timerDisplay">Time: 45:00</span>
+                </div>
+                <div class="progress-bar-container">
+                    <div class="progress-bar" id="progressBar" style="width: 0%"></div>
+                </div>
+                <div class="navigation-dots" id="navigationDots"></div>
+            </div>
+
+            <div class="question-card" id="questionCard">
+                <div class="question-header">
+                    <div>
+                        <div class="question-title" id="questionNumber">Question 1</div>
+                        <span class="topic-label" id="topicLabel">Number Sense</span>
+                    </div>
+                    <button class="flag-btn" id="flagBtn">Flag for Review</button>
+                </div>
+
+                <div class="question-text" id="questionText"></div>
+
+                <div class="choices" id="choicesContainer"></div>
+
+                <div class="feedback" id="feedback">
+                    <div class="feedback-title" id="feedbackTitle"></div>
+                    <div class="feedback-content" id="feedbackContent"></div>
+                </div>
+
+                <div class="test-navigation">
+                    <button class="btn-nav" id="prevBtn" onclick="previousQuestion()">Previous</button>
+                    <button class="btn-nav" id="nextBtn" onclick="nextQuestion()">Next</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div class="results-screen" id="resultsScreen">
+            <div class="results-card">
+                <h2>Test Complete!</h2>
+
+                <div class="score-display">
+                    <div class="score-number" id="finalScore">0</div>
+                    <div class="score-label">out of 20 questions correct</div>
+                    <div class="score-label" style="font-size: 1.3rem; color: #ffd700;">
+                        <span id="percentScore">0</span>%
+                    </div>
+                </div>
+
+                <div class="topic-results" id="topicResults"></div>
+
+                <button class="btn btn-primary" style="margin-top: 1rem; margin-right: 1rem;" onclick="location.reload()">
+                    Retake Test
+                </button>
+                <button class="btn btn-secondary" style="margin-top: 1rem;" onclick="location.href='word-problems.html'">
+                    Practice More
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Test Data
+        const questions = [
+            {
+                id: 1,
+                topic: "Number Sense",
+                text: "A store received 523 items on Monday and 387 items on Wednesday. They sold 245 items by Friday. How many items remain?",
+                choices: ["665", "710", "910", "1,155"],
+                correct: 0,
+                explanation: "Add items received: 523 + 387 = 910. Then subtract items sold: 910 - 245 = 665 items remaining."
+            },
+            {
+                id: 2,
+                topic: "Number Sense",
+                text: "A painter used 2/5 of a gallon of paint for the living room and 1/4 of a gallon for the bathroom. How much paint was used in total?",
+                choices: ["3/9", "3/20", "13/20", "7/10"],
+                correct: 2,
+                explanation: "Find common denominator: 2/5 = 8/20 and 1/4 = 5/20. Add: 8/20 + 5/20 = 13/20 gallon."
+            },
+            {
+                id: 3,
+                topic: "Number Sense",
+                text: "A shirt costs $24.99 and pants cost $32.50. With a $10 coupon, what is the total?",
+                choices: ["$47.49", "$57.49", "$67.49", "$42.49"],
+                correct: 0,
+                explanation: "Add original prices: $24.99 + $32.50 = $57.49. Apply coupon: $57.49 - $10.00 = $47.49."
+            },
+            {
+                id: 4,
+                topic: "Number Sense",
+                text: "A laptop originally costs $800. It's on sale for 15% off. What is the sale price?",
+                choices: ["$120", "$680", "$720", "$785"],
+                correct: 1,
+                explanation: "Calculate discount: 800 × 0.15 = $120. Subtract from original: $800 - $120 = $680."
+            },
+            {
+                id: 5,
+                topic: "Number Sense",
+                text: "In a class of 35 students, the ratio of boys to girls is 3:4. How many girls are there?",
+                choices: ["12", "15", "20", "25"],
+                correct: 2,
+                explanation: "Total parts: 3 + 4 = 7. Students per part: 35 ÷ 7 = 5. Girls: 4 × 5 = 20."
+            },
+            {
+                id: 6,
+                topic: "Algebra",
+                text: "If 3x + 7 = 25, what is x?",
+                choices: ["4", "6", "8", "10"],
+                correct: 1,
+                explanation: "Subtract 7 from both sides: 3x = 18. Divide by 3: x = 6."
+            },
+            {
+                id: 7,
+                topic: "Algebra",
+                text: "A gym charges $25 per month plus a $50 sign-up fee. Which equation represents the total cost C for m months?",
+                choices: ["C = 50m + 25", "C = 25m + 50", "C = 75m", "C = 25m - 50"],
+                correct: 1,
+                explanation: "Monthly charge times months plus one-time fee: C = 25m + 50."
+            },
+            {
+                id: 8,
+                topic: "Algebra",
+                text: "A truck can carry at most 2,000 pounds. It already has 850 pounds loaded. What is the maximum additional weight w it can carry?",
+                choices: ["w ≤ 1,150", "w ≤ 2,850", "w ≥ 1,150", "w ≤ 850"],
+                correct: 0,
+                explanation: "Set up inequality: 850 + w ≤ 2,000. Subtract 850: w ≤ 1,150."
+            },
+            {
+                id: 9,
+                topic: "Algebra",
+                text: "What is 2⁴ × 3²?",
+                choices: ["72", "144", "288", "576"],
+                correct: 1,
+                explanation: "Calculate powers: 2⁴ = 16 and 3² = 9. Multiply: 16 × 9 = 144."
+            },
+            {
+                id: 10,
+                topic: "Algebra",
+                text: "The area of a square garden is 196 square feet. What is the length of one side?",
+                choices: ["12 ft", "13 ft", "14 ft", "16 ft"],
+                correct: 2,
+                explanation: "Find the square root: √196 = 14 feet."
+            },
+            {
+                id: 11,
+                topic: "Geometry & Measurement",
+                text: "A rectangular room is 18 feet long and 12 feet wide. How many feet of baseboard are needed to go around the room?",
+                choices: ["30", "48", "60", "216"],
+                correct: 2,
+                explanation: "Calculate perimeter: P = 2(length + width) = 2(18 + 12) = 2(30) = 60 feet."
+            },
+            {
+                id: 12,
+                topic: "Geometry & Measurement",
+                text: "A circular pool has a diameter of 20 feet. What is the area? (Use π ≈ 3.14)",
+                choices: ["62.8 sq ft", "125.6 sq ft", "314 sq ft", "1,256 sq ft"],
+                correct: 2,
+                explanation: "Radius = 10 feet. Area = πr² = 3.14 × 10² = 3.14 × 100 = 314 sq ft."
+            },
+            {
+                id: 13,
+                topic: "Geometry & Measurement",
+                text: "A shipping box is 4 ft long, 3 ft wide, and 2 ft tall. How many cubic feet can it hold?",
+                choices: ["9", "12", "18", "24"],
+                correct: 3,
+                explanation: "Calculate volume: V = length × width × height = 4 × 3 × 2 = 24 cubic feet."
+            },
+            {
+                id: 14,
+                topic: "Geometry & Measurement",
+                text: "A ladder leans against a wall. The base is 6 feet from the wall and the ladder is 10 feet long. How high up the wall does the ladder reach?",
+                choices: ["4 ft", "6 ft", "8 ft", "16 ft"],
+                correct: 2,
+                explanation: "Use Pythagorean theorem: a² + 6² = 10². So a² = 100 - 36 = 64, and a = 8 feet."
+            },
+            {
+                id: 15,
+                topic: "Data, Stats & Probability",
+                text: "Test scores: 72, 85, 90, 68, 95. What is the average?",
+                choices: ["78", "82", "85", "90"],
+                correct: 1,
+                explanation: "Sum = 72 + 85 + 90 + 68 + 95 = 410. Mean = 410 ÷ 5 = 82."
+            },
+            {
+                id: 16,
+                topic: "Data, Stats & Probability",
+                text: "Home prices on a street: $150K, $220K, $180K, $350K, $190K. What is the median?",
+                choices: ["$180K", "$190K", "$218K", "$220K"],
+                correct: 1,
+                explanation: "Arrange in order: $150K, $180K, $190K, $220K, $350K. The middle value is $190K."
+            },
+            {
+                id: 17,
+                topic: "Data, Stats & Probability",
+                text: "A bag contains 4 red, 6 blue, and 5 green marbles. What is the probability of drawing a blue marble?",
+                choices: ["1/5", "2/5", "6/15", "Both B and C"],
+                correct: 3,
+                explanation: "Total marbles = 15. Probability = 6/15 = 2/5 (simplified). Both answers are equivalent."
+            },
+            {
+                id: 18,
+                topic: "Data, Stats & Probability",
+                text: "What is the slope of a line passing through points (2, 3) and (6, 11)?",
+                choices: ["1", "2", "3", "4"],
+                correct: 1,
+                explanation: "Slope m = (y₂ - y₁)/(x₂ - x₁) = (11 - 3)/(6 - 2) = 8/4 = 2."
+            },
+            {
+                id: 19,
+                topic: "Data, Stats & Probability",
+                text: "If 5 pounds of apples cost $8.75, how much do 8 pounds cost?",
+                choices: ["$10.00", "$12.50", "$14.00", "$17.50"],
+                correct: 2,
+                explanation: "Unit price = $8.75 ÷ 5 = $1.75/lb. For 8 lbs: 8 × $1.75 = $14.00."
+            },
+            {
+                id: 20,
+                topic: "Data, Stats & Probability",
+                text: "A store offers 20% off, then applies 8% sales tax on the discounted price. If an item costs $50, what is the final price?",
+                choices: ["$40.00", "$43.20", "$44.00", "$46.40"],
+                correct: 1,
+                explanation: "Discounted price: $50 × 0.80 = $40. With tax: $40 × 1.08 = $43.20."
+            }
+        ];
+
+        // State
+        let currentQuestionIndex = 0;
+        let answers = new Array(questions.length).fill(null);
+        let flagged = new Set();
+        let testStarted = false;
+        let timerInterval = null;
+        let timeRemaining = 45 * 60; // 45 minutes in seconds
+
+        // Navigation
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('navMenu');
+        hamburger.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+
+        // Start Test
+        document.getElementById('startBtn').addEventListener('click', () => {
+            document.getElementById('welcomeScreen').style.display = 'none';
+            document.getElementById('testScreen').style.display = 'block';
+            testStarted = true;
+            renderQuestion();
+            startTimer();
+            generateNavigationDots();
+        });
+
+        // Timer
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                timeRemaining--;
+                const minutes = Math.floor(timeRemaining / 60);
+                const seconds = timeRemaining % 60;
+                document.getElementById('timerDisplay').textContent =
+                    `Time: ${minutes}:${seconds.toString().padStart(2, '0')}`;
+
+                if (timeRemaining <= 0) {
+                    clearInterval(timerInterval);
+                    finishTest();
+                }
+            }, 1000);
+        }
+
+        // Generate Navigation Dots
+        function generateNavigationDots() {
+            const container = document.getElementById('navigationDots');
+            container.innerHTML = '';
+            for (let i = 0; i < questions.length; i++) {
+                const dot = document.createElement('div');
+                dot.className = 'dot';
+                dot.textContent = i + 1;
+                dot.addEventListener('click', () => goToQuestion(i));
+                container.appendChild(dot);
+            }
+            updateDots();
+        }
+
+        // Update Dots
+        function updateDots() {
+            document.querySelectorAll('.dot').forEach((dot, index) => {
+                dot.classList.remove('current', 'answered', 'flagged');
+                if (index === currentQuestionIndex) {
+                    dot.classList.add('current');
+                } else if (answers[index] !== null) {
+                    dot.classList.add('answered');
+                    if (flagged.has(index)) {
+                        dot.classList.add('flagged');
+                    }
+                } else if (flagged.has(index)) {
+                    dot.classList.add('flagged');
+                }
+            });
+        }
+
+        // Render Question
+        function renderQuestion() {
+            const question = questions[currentQuestionIndex];
+            document.getElementById('currentQuestion').textContent = currentQuestionIndex + 1;
+            document.getElementById('questionNumber').textContent = `Question ${currentQuestionIndex + 1}`;
+            document.getElementById('topicLabel').textContent = question.topic;
+            document.getElementById('questionText').textContent = question.text;
+            document.getElementById('progressBar').style.width =
+                ((currentQuestionIndex + 1) / questions.length * 100) + '%';
+
+            const choicesContainer = document.getElementById('choicesContainer');
+            choicesContainer.innerHTML = '';
+
+            question.choices.forEach((choice, index) => {
+                const div = document.createElement('div');
+                div.className = 'choice';
+                const id = `choice-${currentQuestionIndex}-${index}`;
+                const input = document.createElement('input');
+                input.type = 'radio';
+                input.id = id;
+                input.name = `question-${currentQuestionIndex}`;
+                input.value = index;
+                input.checked = answers[currentQuestionIndex] === index;
+                input.addEventListener('change', (e) => selectAnswer(parseInt(e.target.value)));
+
+                const label = document.createElement('label');
+                label.htmlFor = id;
+                label.textContent = choice;
+
+                div.appendChild(input);
+                div.appendChild(label);
+                choicesContainer.appendChild(div);
+            });
+
+            // Reset feedback
+            document.getElementById('feedback').style.display = 'none';
+            updateFlagButton();
+            updateNavigationButtons();
+        }
+
+        // Select Answer
+        function selectAnswer(choiceIndex) {
+            answers[currentQuestionIndex] = choiceIndex;
+            const question = questions[currentQuestionIndex];
+            const feedback = document.getElementById('feedback');
+            const feedbackTitle = document.getElementById('feedbackTitle');
+            const feedbackContent = document.getElementById('feedbackContent');
+
+            feedback.classList.remove('correct', 'incorrect');
+
+            if (choiceIndex === question.correct) {
+                feedback.classList.add('correct');
+                feedbackTitle.textContent = 'Correct!';
+            } else {
+                feedback.classList.add('incorrect');
+                feedbackTitle.textContent = 'Incorrect';
+                const correctChoice = question.choices[question.correct];
+                feedbackContent.textContent = `The correct answer is: ${correctChoice}. ${question.explanation}`;
+                feedback.style.display = 'block';
+                return;
+            }
+
+            feedbackContent.textContent = question.explanation;
+            feedback.style.display = 'block';
+            updateDots();
+        }
+
+        // Navigation
+        function nextQuestion() {
+            if (currentQuestionIndex < questions.length - 1) {
+                currentQuestionIndex++;
+                renderQuestion();
+                document.querySelector('.question-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        function previousQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                renderQuestion();
+                document.querySelector('.question-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        function goToQuestion(index) {
+            currentQuestionIndex = index;
+            renderQuestion();
+            document.querySelector('.question-card').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function updateNavigationButtons() {
+            document.getElementById('prevBtn').disabled = currentQuestionIndex === 0;
+            document.getElementById('nextBtn').disabled = currentQuestionIndex === questions.length - 1;
+        }
+
+        // Flag Button
+        document.getElementById('flagBtn').addEventListener('click', function() {
+            if (flagged.has(currentQuestionIndex)) {
+                flagged.delete(currentQuestionIndex);
+            } else {
+                flagged.add(currentQuestionIndex);
+            }
+            updateFlagButton();
+            updateDots();
+        });
+
+        function updateFlagButton() {
+            const flagBtn = document.getElementById('flagBtn');
+            if (flagged.has(currentQuestionIndex)) {
+                flagBtn.classList.add('flagged');
+                flagBtn.textContent = 'Flagged - Click to unflag';
+            } else {
+                flagBtn.classList.remove('flagged');
+                flagBtn.textContent = 'Flag for Review';
+            }
+        }
+
+        // Finish Test
+        function finishTest() {
+            clearInterval(timerInterval);
+            document.getElementById('testScreen').style.display = 'none';
+            document.getElementById('resultsScreen').style.display = 'block';
+
+            // Calculate score
+            let correctCount = 0;
+            const topicScores = {};
+
+            questions.forEach((question, index) => {
+                if (!topicScores[question.topic]) {
+                    topicScores[question.topic] = { correct: 0, total: 0 };
+                }
+                topicScores[question.topic].total++;
+
+                if (answers[index] === question.correct) {
+                    correctCount++;
+                    topicScores[question.topic].correct++;
+                }
+            });
+
+            const percent = Math.round((correctCount / questions.length) * 100);
+            document.getElementById('finalScore').textContent = correctCount;
+            document.getElementById('percentScore').textContent = percent;
+
+            // Topic Breakdown
+            const topicResults = document.getElementById('topicResults');
+            topicResults.innerHTML = '<h3 style="color: #58c4dd; margin-bottom: 1rem;">By Topic:</h3>';
+
+            const topics = Object.keys(topicScores).sort();
+            topics.forEach(topic => {
+                const score = topicScores[topic];
+                const percent = Math.round((score.correct / score.total) * 100);
+                const scoreClass = percent === 100 ? 'perfect' : percent >= 70 ? '' : 'poor';
+
+                const row = document.createElement('div');
+                row.className = 'topic-row';
+                row.innerHTML = `
+                    <span class="topic-name">${topic}</span>
+                    <span class="topic-score ${scoreClass}">${score.correct}/${score.total} (${percent}%)</span>
+                `;
+                topicResults.appendChild(row);
+            });
+        }
+
+        // Mobile menu close on link click
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>
